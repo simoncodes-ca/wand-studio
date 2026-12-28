@@ -265,6 +265,11 @@ class Handler(SimpleHTTPRequestHandler):
         self.stop = stop
         super().__init__(*args, directory=STATIC, **kwargs)
 
+    def end_headers(self):
+        if self.path != "/events":
+            self.send_header("Cache-Control", "no-cache")
+        super().end_headers()
+
     def do_GET(self):
         if self.path == "/coverage.json":
             payload = json.dumps(coverage_report()).encode()

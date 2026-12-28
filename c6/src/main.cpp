@@ -3,6 +3,7 @@
 
 #include "DynamicData.h"
 #include "GestureMatcher.h"
+#include "generated/SpellColors.h"
 
 #ifdef WAND_SAMPLE_TEMPLATES
 #include "generated/SamplePaths.h"
@@ -27,6 +28,7 @@ volatile bool hasEndedCast = false;
 volatile bool fingerPressed = false;
 volatile bool oldFingerPressed = false;
 volatile bool spellFound = false;
+const char *volatile recognizedSpell = nullptr;
 
 uint32_t lastWandScan = 0;
 constexpr char SERVICE_UUID[] = "57420001-587E-48A0-974C-544D6163C577";
@@ -73,6 +75,7 @@ void gestureComplete()
 {
     auto &data = DynamicData::get();
     if (!data.dataValid || data.sampleCounter < gesture::kMinPoints) {
+        recognizedSpell = nullptr;
         spellFound = false;
         return;
     }
@@ -91,6 +94,7 @@ void gestureComplete()
     const auto match = matcher.baseline(data.posX, data.posY, data.sampleCounter);
 #endif
 
+    recognizedSpell = match.name;
     spellFound = match.name != nullptr;
     if (match.name) {
         data.lastBLEEvent = "Gesture Complete - Recognized " + String(match.name);
@@ -251,6 +255,30 @@ bool sendWandCommand(size_t commandIndex)
     return true;
 }
 
+bool sendTipColor(uint8_t r, uint8_t g, uint8_t b, uint16_t durationMs = 16)
+{
+    if (writeCharacteristic == nullptr)
+        return false;
+
+    const uint8_t command[8] = {
+        0x68,
+        0x22,
+        0x00,
+        r,
+        g,
+        b,
+        static_cast<uint8_t>(durationMs & 0xff),
+        static_cast<uint8_t>((durationMs >> 8) & 0xff),
+    };
+
+    Serial.printf("Setting wand tip LED to #%02X%02X%02X.\n", r, g, b);
+    if (!writeCharacteristic->writeValue(command, sizeof(command), true)) {
+        Serial.printf("Tip LED color #%02X%02X%02X failed.\n", r, g, b);
+        return false;
+    }
+    return true;
+}
+
 void notificationHandler(NimBLERemoteCharacteristic *, uint8_t *data, size_t length, bool)
 {
     if (length == 0) return;
@@ -283,6 +311,8 @@ void notificationHandler(NimBLERemoteCharacteristic *, uint8_t *data, size_t len
             DynamicData::get().gestureRecording = true;
             gestureGxSum = 0;
             gestureGzSum = 0;
+            recognizedSpell = nullptr;
+            spellFound = false;
             fingerPressed = true;
 #ifdef WAND_PATH_MATCHER
             Serial.println("MCW\tstart\tpath-v2");
@@ -364,6 +394,7 @@ class WandClientCallbacks : public NimBLEClientCallbacks
         hasEndedCast = false;
         fingerPressed = false;
         spellFound = false;
+        recognizedSpell = nullptr;
         Serial.println("MCW\tstatus\tscanning");
         DynamicData::get().disconnectCounter++;
         DynamicData::get().lastBLEEvent = "Wand disconnected; scanning again";
@@ -510,7 +541,8 @@ void loop()
                 sendWandCommand(6);
             }
             if (spellFound) {
-                sendWandCommand(8);
+                const SpellColor color = spellColorForName(recognizedSpell);
+                sendTipColor(color.r, color.g, color.b);
             } else {
                 sendWandCommand(9);
             }

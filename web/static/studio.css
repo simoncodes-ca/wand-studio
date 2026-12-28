@@ -81,6 +81,10 @@ canvas { width: 100%; height: 100%; display: block; }
 .spell-card img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; padding: 7px; }
 .spell-card .detail { padding: 12px; display: flex; flex-direction: column; flex: 1; }
 .card-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.card-title-group { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.spell-swatch { flex: none; width: 14px; height: 14px; border-radius: 50%; background: var(--swatch-color, #48E5B5); border: 1px solid rgba(20, 41, 48, 0.24); box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.65); }
+.spell-swatch-lg { width: 18px; height: 18px; }
+.spell-swatch-sm { width: 10px; height: 10px; box-shadow: none; border-color: rgba(20, 41, 48, 0.28); }
 .spell-card h3 { font: 600 19px/1.12 var(--serif); margin: 0; }
 .play-btn { flex: none; width: 32px; height: 32px; padding: 0; border-radius: 50%; border: 1px solid #b9dfd2; background: #eaf4ee; color: var(--teal); display: inline-grid; place-items: center; transition: background 140ms ease, border-color 140ms ease, transform 120ms ease; }
 .play-btn:hover { background: #d6efe3; border-color: #7cc0ad; }
@@ -115,9 +119,10 @@ canvas { width: 100%; height: 100%; display: block; }
 .practice-badge[data-state="matched"] { background: #15665a; color: #fff; }
 .practice-badge[data-state="other"] { background: #f6eedc; color: #6e5218; }
 .practice-pills { display: flex; flex-wrap: wrap; gap: 7px; }
-.practice-pill { background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 550; }
+.practice-pill { display: inline-flex; align-items: center; gap: 6px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 550; }
 .practice-pill:hover { border-color: var(--teal); }
 .practice-pill.active { background: var(--dark); color: #edf7f4; border-color: var(--dark); }
+.practice-pill.active .spell-swatch-sm { border-color: rgba(255, 255, 255, 0.55); }
 .practice-pill.landed::after { content: " ✓"; color: var(--teal); font-weight: 700; }
 .practice-pill.active.landed::after { color: var(--mint); }
 .pages { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 20px; font-size: 13px; }

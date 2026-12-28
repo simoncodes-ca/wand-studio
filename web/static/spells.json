@@ -2,6 +2,7 @@
   {
     "name": "Serpensortia",
     "kind": "builtin",
+    "color": "#38FF00",
     "meaning": "Conjures a snake.",
     "image": "spells/serpensortia.png",
     "sources": [
@@ -18,6 +19,7 @@
   {
     "name": "Protego",
     "kind": "builtin",
+    "color": "#36D6E8",
     "meaning": "Raises a shield that can deflect spells.",
     "image": "spells/protego.png",
     "sources": [
@@ -34,6 +36,7 @@
   {
     "name": "Lumos",
     "kind": "builtin",
+    "color": "#FFD400",
     "meaning": "Lights the tip of the wand.",
     "image": "spells/lumos.png",
     "sources": [
@@ -50,6 +53,7 @@
   {
     "name": "Nox",
     "kind": "builtin",
+    "color": "#4E477A",
     "meaning": "Extinguishes the light from Lumos.",
     "image": "spells/nox.png",
     "sources": [
@@ -66,6 +70,7 @@
   {
     "name": "Colovaria",
     "kind": "builtin",
+    "color": "#FF66D9",
     "meaning": "Changes the target’s color.",
     "image": "spells/colovaria.png",
     "sources": [
@@ -82,6 +87,7 @@
   {
     "name": "Aberto",
     "kind": "illustrated",
+    "color": "#F2C15A",
     "meaning": "Opens an object such as a door.",
     "image": "spells/aberto.png",
     "sources": [
@@ -94,6 +100,7 @@
   {
     "name": "Accio",
     "kind": "illustrated",
+    "color": "#4CC9F0",
     "meaning": "Summons an object to the caster.",
     "image": "spells/accio.png",
     "sources": [
@@ -106,6 +113,7 @@
   {
     "name": "Aguamenti",
     "kind": "illustrated",
+    "color": "#26D0CE",
     "meaning": "Produces water from the wand tip.",
     "image": "spells/aguamenti.png",
     "sources": [
@@ -118,6 +126,7 @@
   {
     "name": "Alohomora",
     "kind": "illustrated",
+    "color": "#E8B84B",
     "meaning": "Unlocks doors and other locked objects.",
     "image": "spells/alohomora.png",
     "sources": [
@@ -130,6 +139,7 @@
   {
     "name": "Anteoculatia",
     "kind": "gallery",
+    "color": "#C88A4B",
     "meaning": "Makes the target sprout antlers.",
     "image": "spells/anteoculatia.png",
     "sources": [
@@ -142,6 +152,7 @@
   {
     "name": "Appare Vestigium",
     "kind": "illustrated",
+    "color": "#FFCC66",
     "meaning": "Reveals traces of recent magical activity.",
     "image": "spells/appare-vestigium.png",
     "sources": [
@@ -154,6 +165,7 @@
   {
     "name": "Arania Exumai",
     "kind": "illustrated",
+    "color": "#48D1E8",
     "meaning": "Blasts spiders away.",
     "image": "spells/arania-exumai.png",
     "sources": [
@@ -166,6 +178,7 @@
   {
     "name": "Ascendio",
     "kind": "illustrated",
+    "color": "#7CE8FF",
     "meaning": "Propels the target upward.",
     "image": "spells/ascendio.png",
     "sources": [
@@ -178,6 +191,7 @@
   {
     "name": "Bombarda",
     "kind": "illustrated",
+    "color": "#B026FF",
     "meaning": "Causes a small explosion.",
     "image": "spells/bombarda.png",
     "sources": [
@@ -190,6 +204,7 @@
   {
     "name": "Brachiabindo",
     "kind": "illustrated",
+    "color": "#D99B4E",
     "meaning": "Binds an opponent’s limbs.",
     "image": "spells/brachiabindo.png",
     "sources": [
@@ -202,6 +217,7 @@
   {
     "name": "Calvorio",
     "kind": "gallery",
+    "color": "#E8A87C",
     "meaning": "Makes the target’s hair fall out.",
     "image": "spells/calvorio.png",
     "sources": [
@@ -214,6 +230,7 @@
   {
     "name": "Cantis",
     "kind": "illustrated",
+    "color": "#FF85B3",
     "meaning": "Makes the target sing.",
     "image": "spells/cantis.png",
     "sources": [
@@ -226,6 +243,7 @@
   {
     "name": "Colloportus",
     "kind": "illustrated",
+    "color": "#6E86E8",
     "meaning": "Locks and seals an opening.",
     "image": "spells/colloportus.png",
     "sources": [
@@ -238,6 +256,7 @@
   {
     "name": "Colloshoo",
     "kind": "illustrated",
+    "color": "#C7D94A",
     "meaning": "Sticks the target’s shoes to the ground.",
     "image": "spells/colloshoo.png",
     "sources": [
@@ -250,6 +269,7 @@
   {
     "name": "Confringo",
     "kind": "illustrated",
+    "color": "#FF5729",
     "meaning": "Makes the target explode.",
     "image": "spells/confringo.png",
     "sources": [
@@ -262,6 +282,7 @@
   {
     "name": "Confundo",
     "kind": "illustrated",
+    "color": "#C76BFF",
     "meaning": "Confuses or misleads the target.",
     "image": "spells/confundo.png",
     "sources": [
@@ -274,6 +295,7 @@
   {
     "name": "Densaugeo",
     "kind": "gallery",
+    "color": "#F5E6B8",
     "meaning": "Makes the target’s teeth grow rapidly.",
     "image": "spells/densaugeo.png",
     "sources": [
@@ -286,6 +308,7 @@
   {
     "name": "Depulso",
     "kind": "missing",
+    "color": "#FF8A4C",
     "meaning": "Pushes the target away from the caster.",
     "image": null,
     "sources": [
@@ -298,6 +321,7 @@
   {
     "name": "Descendo",
     "kind": "missing",
+    "color": "#7A82E8",
     "meaning": "Moves the target downward.",
     "image": null,
     "sources": [
@@ -310,6 +334,7 @@
   {
     "name": "Entomorphis",
     "kind": "gallery",
+    "color": "#9EE048",
     "meaning": "Makes the target crawl like an insect.",
     "image": "spells/entomorphis.png",
     "sources": [
@@ -322,6 +347,7 @@
   {
     "name": "Evanesco",
     "kind": "illustrated",
+    "color": "#B8B5E8",
     "meaning": "Makes the target vanish.",
     "image": "spells/evanesco.png",
     "sources": [
@@ -334,6 +360,7 @@
   {
     "name": "Everte Statum",
     "kind": "missing",
+    "color": "#FF7A48",
     "meaning": "Throws an opponent backward.",
     "image": null,
     "sources": [
@@ -346,6 +373,7 @@
   {
     "name": "Expecto Patronum",
     "kind": "illustrated",
+    "color": "#B2F0FF",
     "meaning": "Conjures a Patronus to ward off Dementors.",
     "image": "spells/expecto-patronum.png",
     "sources": [
@@ -358,6 +386,7 @@
   {
     "name": "Expelliarmus",
     "kind": "illustrated",
+    "color": "#FF3E6C",
     "meaning": "Knocks a wand or other object from the target’s grasp.",
     "image": "spells/expelliarmus.png",
     "sources": [
@@ -370,6 +399,7 @@
   {
     "name": "Expulso",
     "kind": "illustrated",
+    "color": "#5CE1E6",
     "meaning": "Blasts the target apart.",
     "image": "spells/expulso.png",
     "sources": [
@@ -382,6 +412,7 @@
   {
     "name": "Finestra",
     "kind": "illustrated",
+    "color": "#C4F1FF",
     "meaning": "Shatters glass into dust.",
     "image": "spells/finestra.png",
     "sources": [
@@ -394,6 +425,7 @@
   {
     "name": "Finite",
     "kind": "illustrated",
+    "color": "#A69CE8",
     "meaning": "Ends the effects of many other spells.",
     "image": "spells/finite.png",
     "sources": [
@@ -406,6 +438,7 @@
   {
     "name": "Flagrate",
     "kind": "illustrated",
+    "color": "#FF7E26",
     "meaning": "Draws a fiery trail in the air or on an object.",
     "image": "spells/flagrate.png",
     "sources": [
@@ -418,6 +451,7 @@
   {
     "name": "Flipendo",
     "kind": "illustrated",
+    "color": "#52B8FF",
     "meaning": "Knocks the target backward.",
     "image": "spells/flipendo.png",
     "sources": [
@@ -430,6 +464,7 @@
   {
     "name": "Fulgari",
     "kind": "illustrated",
+    "color": "#FFD04D",
     "meaning": "Binds the target’s wrists with glowing cords.",
     "image": "spells/fulgari.png",
     "sources": [
@@ -442,6 +477,7 @@
   {
     "name": "Glacius",
     "kind": "illustrated",
+    "color": "#7AEBFF",
     "meaning": "Freezes the target in ice.",
     "image": "spells/glacius.png",
     "sources": [
@@ -454,6 +490,7 @@
   {
     "name": "Herbivicus",
     "kind": "illustrated",
+    "color": "#4CE08A",
     "meaning": "Makes plants grow and flower quickly.",
     "image": "spells/herbivicus.png",
     "sources": [
@@ -466,6 +503,7 @@
   {
     "name": "Immobulus",
     "kind": "illustrated",
+    "color": "#66B8F5",
     "meaning": "Stops the target from moving.",
     "image": "spells/immobulus.png",
     "sources": [
@@ -478,6 +516,7 @@
   {
     "name": "Impedimenta",
     "kind": "illustrated",
+    "color": "#4FD6C8",
     "meaning": "Briefly slows or halts an advancing target.",
     "image": "spells/impedimenta.png",
     "sources": [
@@ -490,6 +529,7 @@
   {
     "name": "Incarcerous",
     "kind": "illustrated",
+    "color": "#D6A463",
     "meaning": "Conjures ropes that bind the target.",
     "image": "spells/incarcerous.png",
     "sources": [
@@ -502,6 +542,7 @@
   {
     "name": "Incendio",
     "kind": "illustrated",
+    "color": "#FF741F",
     "meaning": "Conjures fire.",
     "image": "spells/incendio.png",
     "sources": [
@@ -514,6 +555,7 @@
   {
     "name": "Langlock",
     "kind": "missing",
+    "color": "#E86B99",
     "meaning": "Sticks the target’s tongue to the roof of their mouth.",
     "image": null,
     "sources": [
@@ -526,6 +568,7 @@
   {
     "name": "Locomotor",
     "kind": "missing",
+    "color": "#6EE5C8",
     "meaning": "Lifts an object and lets the caster move it around.",
     "image": null,
     "sources": [
@@ -538,6 +581,7 @@
   {
     "name": "Lumos Maxima",
     "kind": "illustrated",
+    "color": "#FFF2B2",
     "meaning": "Produces a brighter light than Lumos.",
     "image": "spells/lumos-maxima.png",
     "sources": [
@@ -550,6 +594,7 @@
   {
     "name": "Melefors",
     "kind": "gallery",
+    "color": "#FF8C24",
     "meaning": "Encases the target’s head in a pumpkin. The game spells it Melofors.",
     "image": "spells/melefors.png",
     "sources": [
@@ -562,6 +607,7 @@
   {
     "name": "Meteolojinx",
     "kind": "illustrated",
+    "color": "#7CC4F2",
     "meaning": "Creates localized weather such as a little storm or snowfall.",
     "image": "spells/meteolojinx.png",
     "sources": [
@@ -574,6 +620,7 @@
   {
     "name": "Mucus Ad Nauseum",
     "kind": "gallery",
+    "color": "#A6E846",
     "meaning": "Gives the target an extremely runny nose. Also spelled Mucus ad Nauseam.",
     "image": "spells/mucus-ad-nauseum.png",
     "sources": [
@@ -586,6 +633,7 @@
   {
     "name": "Orchideous",
     "kind": "illustrated",
+    "color": "#FF7AC6",
     "meaning": "Conjures a bouquet of flowers.",
     "image": "spells/orchideous.png",
     "sources": [
@@ -598,6 +646,7 @@
   {
     "name": "Pestis Incendium",
     "kind": "missing",
+    "color": "#FF4769",
     "meaning": "Unleashes Fiendfyre, a cursed fire that is difficult to control.",
     "image": null,
     "sources": [
@@ -610,6 +659,7 @@
   {
     "name": "Petrificus Totalus",
     "kind": "illustrated",
+    "color": "#6EA6FF",
     "meaning": "Locks the target’s body rigid.",
     "image": "spells/petrificus-totalus.png",
     "sources": [
@@ -622,6 +672,7 @@
   {
     "name": "Piertotum Locomotor",
     "kind": "illustrated",
+    "color": "#D4B475",
     "meaning": "Animates statues and suits of armor.",
     "image": "spells/piertotum-locomotor.png",
     "sources": [
@@ -634,6 +685,7 @@
   {
     "name": "Quietus",
     "kind": "illustrated",
+    "color": "#9E8CE8",
     "meaning": "Returns a voice amplified by Sonorus to normal volume.",
     "image": "spells/quietus.png",
     "sources": [
@@ -646,6 +698,7 @@
   {
     "name": "Reducto",
     "kind": "illustrated",
+    "color": "#54C4FF",
     "meaning": "Blasts solid objects to pieces.",
     "image": "spells/reducto.png",
     "sources": [
@@ -658,6 +711,7 @@
   {
     "name": "Reparo",
     "kind": "illustrated",
+    "color": "#F2C96B",
     "meaning": "Mends broken objects.",
     "image": "spells/reparo.png",
     "sources": [
@@ -670,6 +724,7 @@
   {
     "name": "Revelio",
     "kind": "gallery",
+    "color": "#F2B43B",
     "meaning": "Reveals hidden objects or secrets nearby.",
     "image": "spells/revelio.png",
     "sources": [
@@ -682,6 +737,7 @@
   {
     "name": "Rictusempra",
     "kind": "illustrated",
+    "color": "#D8B8FF",
     "meaning": "Overwhelms the target with tickling.",
     "image": "spells/rictusempra.png",
     "sources": [
@@ -694,6 +750,7 @@
   {
     "name": "Riddikulus",
     "kind": "illustrated",
+    "color": "#FF70B8",
     "meaning": "Makes a Boggart take a comical form.",
     "image": "spells/riddikulus.png",
     "sources": [
@@ -706,6 +763,7 @@
   {
     "name": "Salvio Hexia",
     "kind": "illustrated",
+    "color": "#44D9C2",
     "meaning": "Wards against hexes.",
     "image": "spells/salvio-hexia.png",
     "sources": [
@@ -718,6 +776,7 @@
   {
     "name": "Scourgify",
     "kind": "illustrated",
+    "color": "#7EF2E0",
     "meaning": "Cleans the target.",
     "image": "spells/scourgify.png",
     "sources": [
@@ -730,6 +789,7 @@
   {
     "name": "Silencio",
     "kind": "illustrated",
+    "color": "#8C6BFF",
     "meaning": "Temporarily silences the target.",
     "image": "spells/silencio.png",
     "sources": [
@@ -742,6 +802,7 @@
   {
     "name": "Sonorus",
     "kind": "missing",
+    "color": "#FFB84D",
     "meaning": "Amplifies the target’s voice.",
     "image": null,
     "sources": [
@@ -754,6 +815,7 @@
   {
     "name": "Stupefy",
     "kind": "illustrated",
+    "color": "#E83B98",
     "meaning": "Stuns the target into unconsciousness.",
     "image": "spells/stupefy.png",
     "sources": [
@@ -766,6 +828,7 @@
   {
     "name": "The Cheering Charm",
     "kind": "illustrated",
+    "color": "#FFD94A",
     "meaning": "Makes the target feel cheerful.",
     "image": "spells/the-cheering-charm.png",
     "sources": [
@@ -778,6 +841,7 @@
   {
     "name": "The Force Spell",
     "kind": "illustrated",
+    "color": "#A86BFF",
     "meaning": "Hits the target with a burst of magic that weakens them.",
     "image": "spells/the-force-spell.png",
     "sources": [
@@ -790,6 +854,7 @@
   {
     "name": "The Hair Thickening Growing Charm",
     "kind": "gallery",
+    "color": "#E89B5C",
     "meaning": "Likely makes hair grow thicker and longer.",
     "image": "spells/the-hair-thickening-growing-charm.png",
     "sources": [
@@ -802,6 +867,7 @@
   {
     "name": "The Hour Reversal Charm",
     "kind": "gallery",
+    "color": "#F0C454",
     "meaning": "Turns back time by one hour. It powers Time-Turners.",
     "image": "spells/the-hour-reversal-charm.png",
     "sources": [
@@ -814,6 +880,7 @@
   {
     "name": "The Pepper-Breath Hex",
     "kind": "missing",
+    "color": "#FF6333",
     "meaning": "Makes the target breathe fiery-hot air.",
     "image": null,
     "sources": [
@@ -826,6 +893,7 @@
   {
     "name": "The Sleeping Charm",
     "kind": "illustrated",
+    "color": "#9A80F5",
     "meaning": "Puts the target into a deep magical sleep.",
     "image": "spells/the-sleeping-charm.png",
     "sources": [
@@ -838,6 +906,7 @@
   {
     "name": "The Spell Thickening Charm",
     "kind": "gallery",
+    "color": "#B58CF2",
     "meaning": "Effect unverified. Its gallery image is identical to the Hair Thickening Growing Charm’s.",
     "image": null,
     "sources": [
@@ -850,6 +919,7 @@
   {
     "name": "The Stretching Jinx",
     "kind": "gallery",
+    "color": "#E680D4",
     "meaning": "Apparently stretches the target. The novel mentions it without showing a cast.",
     "image": "spells/the-stretching-jinx.png",
     "sources": [
@@ -862,6 +932,7 @@
   {
     "name": "Ventus",
     "kind": "illustrated",
+    "color": "#8CEEE8",
     "meaning": "Sends a spiral gust of wind from the wand tip.",
     "image": "spells/ventus.png",
     "sources": [
@@ -874,6 +945,7 @@
   {
     "name": "Verdimillious",
     "kind": "illustrated",
+    "color": "#5CF082",
     "meaning": "Sends green sparks from the wand tip.",
     "image": "spells/verdimillious.png",
     "sources": [
@@ -886,6 +958,7 @@
   {
     "name": "Vermillious",
     "kind": "gallery",
+    "color": "#FF4A6B",
     "meaning": "Sends red sparks from the wand, for example to signal for help.",
     "image": "spells/vermillious.png",
     "sources": [
@@ -898,6 +971,7 @@
   {
     "name": "Wingardium Leviosa",
     "kind": "illustrated",
+    "color": "#48E5B5",
     "meaning": "Makes objects levitate.",
     "image": "spells/wingardium-leviosa.png",
     "sources": [

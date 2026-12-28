@@ -207,6 +207,17 @@ function playSpellSound(spellName, { live = false, toggle = false } = {}) {
   }
 }
 
+function createColorSwatch(spell, extraClass = "") {
+  const swatch = element("span", null, extraClass ? `spell-swatch ${extraClass}` : "spell-swatch");
+  const color = spell?.color || "#48E5B5";
+  swatch.style.setProperty("--swatch-color", color);
+  swatch.style.backgroundColor = color;
+  swatch.title = `Wand tip LED: ${color}`;
+  swatch.setAttribute("role", "img");
+  swatch.setAttribute("aria-label", `Wand tip LED color ${color}`);
+  return swatch;
+}
+
 function createPlayButton(spellName) {
   const slug = slugify(spellName);
   const btn = element("button", null, "play-btn");
@@ -409,6 +420,14 @@ function renderPractice() {
 
   byId("practice-name").textContent = current.name;
   byId("practice-meaning").textContent = current.meaning;
+  const practiceSwatch = byId("practice-swatch");
+  if (practiceSwatch) {
+    const color = current.color || "#48E5B5";
+    practiceSwatch.style.setProperty("--swatch-color", color);
+    practiceSwatch.style.backgroundColor = color;
+    practiceSwatch.title = `Wand tip LED: ${color}`;
+    practiceSwatch.setAttribute("aria-label", `${current.name} wand tip LED color ${color}`);
+  }
   const practicePlay = byId("practice-play");
   if (practicePlay) {
     practicePlay.dataset.spellSlug = slugify(current.name);
@@ -435,8 +454,17 @@ function renderPractice() {
     : `Pick any of the ${list.length} focus spells to keep its gesture guide beside your live cast.`;
 
   const pills = list.map((name) => {
-    const button = element("button", name, "practice-pill");
+    const button = element("button", null, "practice-pill");
     button.type = "button";
+    const spell = byName.get(name);
+    if (spell?.color) {
+      const dot = createColorSwatch(spell, "spell-swatch-sm");
+      dot.removeAttribute("role");
+      dot.removeAttribute("aria-label");
+      dot.setAttribute("aria-hidden", "true");
+      button.append(dot);
+    }
+    button.append(document.createTextNode(name));
     button.classList.toggle("active", name === activePractice);
     button.classList.toggle("landed", landedPractice.has(name));
     button.setAttribute("aria-pressed", String(name === activePractice));
@@ -473,7 +501,10 @@ function spellCard(spell) {
   }
   const detail = element("div", null, "detail");
   const titleRow = element("div", null, "card-title-row");
-  titleRow.append(element("h3", spell.name), createPlayButton(spell.name));
+  const titleGroup = element("div", null, "card-title-group");
+  if (spell.color) titleGroup.append(createColorSwatch(spell));
+  titleGroup.append(element("h3", spell.name));
+  titleRow.append(titleGroup, createPlayButton(spell.name));
   detail.append(titleRow);
   const badges = element("div", null, "badges");
   if (isFocus) badges.append(element("span", "Practice spell", "focus-tag"));
@@ -556,7 +587,7 @@ try {
 }
 
 try {
-  const response = await fetch("/spells.json");
+  const response = await fetch("/spells.json?v=6", { cache: "no-cache" });
   if (!response.ok) throw new Error("Spell catalog request failed");
   catalog = await response.json();
   renderPractice();
@@ -566,7 +597,7 @@ try {
 }
 
 try {
-  const response = await fetch("/coverage.json");
+  const response = await fetch("/coverage.json", { cache: "no-cache" });
   if (!response.ok) throw new Error("Coverage request failed");
   const report = await response.json();
   focusOrder = report.focus_spells || [];
