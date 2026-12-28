@@ -1,0 +1,33 @@
+alias: Protego toggles TV mute
+description: Toggle mute on the Sony XR-50X90J when Wand Studio completes a Protego cast.
+triggers:
+  - trigger: webhook
+    webhook_id: "REPLACE_WITH_PRIVATE_WEBHOOK_ID"
+    allowed_methods:
+      - POST
+    local_only: true
+variables:
+  tv: media_player.sony_xr_50x90j
+conditions:
+  - condition: template
+    value_template: >-
+      {{ trigger is defined and trigger.platform == 'webhook'
+         and trigger.json is defined and trigger.json is mapping
+         and trigger.json.get('spell') == 'Protego'
+         and trigger.json.get('source') == 'c6' }}
+  - condition: template
+    value_template: >-
+      {{ states(tv) not in ['off', 'unavailable', 'unknown']
+         and state_attr(tv, 'is_volume_muted') is boolean }}
+actions:
+  - variables:
+      target_muted: "{{ not state_attr(tv, 'is_volume_muted') }}"
+  - action: media_player.volume_mute
+    target:
+      entity_id: "{{ tv }}"
+    data:
+      is_volume_muted: "{{ target_muted }}"
+  - wait_template: "{{ state_attr(tv, 'is_volume_muted') == target_muted }}"
+    timeout: "00:00:03"
+mode: single
+max_exceeded: silent

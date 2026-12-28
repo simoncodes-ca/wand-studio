@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wand Studio</title>
+  <link rel="stylesheet" href="/studio.css?v=2">
+  <script type="module" src="/studio.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href="#live"><span aria-hidden="true">✦</span> Wand Studio</a>
+      <nav aria-label="Sections"><a href="#live">Live capture</a><a href="#spellbook">Spellbook</a></nav>
+      <span id="connection" class="connection" role="status" data-connected="false">Connecting to server</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section id="live" aria-labelledby="live-title">
+      <div class="section-heading">
+        <h1 id="live-title">Live capture</h1>
+        <p>Hold all four touch sensors to start. Draw the gesture, then release to finish.</p>
+      </div>
+      <div class="dashboard">
+        <section class="scope" aria-labelledby="scope-title">
+          <div class="panel-head">
+            <div><h2 id="scope-title">Motion trace</h2><p>Projected wand movement</p></div>
+            <span id="capture-state" class="capture-state">Waiting for a cast</span>
+          </div>
+          <div class="plot">
+            <canvas id="trace" aria-label="Live two-dimensional wand motion trace"></canvas>
+            <div id="plot-empty" class="plot-empty"><span aria-hidden="true">✧</span><p>Draw a gesture to see its path</p></div>
+          </div>
+          <div class="panel-foot">
+            <div class="grip" id="grip" aria-label="Grip sensors: zero of four">
+              <span>Grip sensors</span>
+              <i></i><i></i><i></i><i></i>
+            </div>
+            <span id="samples">0 trace points</span>
+          </div>
+        </section>
+        <section class="results" aria-labelledby="results-title">
+          <div class="panel-head"><div><h2 id="results-title">Recognition</h2><p>C6 matches and wand reports</p></div></div>
+          <div id="last-result" class="last-result" aria-live="polite">Waiting for a cast</div>
+          <h3>Recent events</h3>
+          <ol id="history" class="history"></ol>
+        </section>
+      </div>
+    </section>
+
+    <section id="spellbook" aria-labelledby="spellbook-title">
+      <div class="section-heading">
+        <h2 id="spellbook-title">Spellbook</h2>
+        <p>Browse gesture references, spell meanings, and C6 recognition status.</p>
+        <p id="coverage-summary"></p>
+      </div>
+      <form class="filters" role="search" aria-label="Filter spells">
+        <label class="search">Search spells<input id="search" type="search" placeholder="Name or meaning"></label>
+        <div class="filter-field"><label for="filter">Show</label><select id="filter"><option value="all">All spells</option><option value="builtin">Wand built-ins</option><option value="with-art">With illustration</option><option value="missing-art">Without illustration</option><option value="observed">Observed C6 matches</option><option value="templates">With C6 template</option><option value="needs-samples">Needs samples or reference</option></select></div>
+        <span id="spell-count" role="status">Loading spells</span>
+      </form>
+      <div id="spell-grid" class="spell-grid"></div>
+      <div class="pages" id="pages" hidden>
+        <button type="button" id="previous">Previous</button>
+        <span id="page-number"></span>
+        <button type="button" id="next">Next</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,910 @@
+[
+  {
+    "name": "Serpensortia",
+    "kind": "builtin",
+    "meaning": "Conjures a snake.",
+    "image": "spells/serpensortia.png",
+    "sources": [
+      {
+        "label": "Lore source",
+        "url": "https://www.harrypotter.com/features/priori-incantatem-history-of-notable-slytherin-wands"
+      },
+      {
+        "label": "Built-in gesture reference",
+        "url": "https://github.com/eigger/hass-magic-caster-wand/blob/master/docs/images/default_spell.png"
+      }
+    ]
+  },
+  {
+    "name": "Protego",
+    "kind": "builtin",
+    "meaning": "Raises a shield that can deflect spells.",
+    "image": "spells/protego.png",
+    "sources": [
+      {
+        "label": "Lore source",
+        "url": "https://www.harrypotter.com/fact-file/spells/the-shield-charm"
+      },
+      {
+        "label": "Built-in gesture reference",
+        "url": "https://github.com/eigger/hass-magic-caster-wand/blob/master/docs/images/default_spell.png"
+      }
+    ]
+  },
+  {
+    "name": "Lumos",
+    "kind": "builtin",
+    "meaning": "Lights the tip of the wand.",
+    "image": "spells/lumos.png",
+    "sources": [
+      {
+        "label": "Lore source",
+        "url": "https://www.harrypotter.com/fact-file/spells/the-wand-lighting-charm"
+      },
+      {
+        "label": "Built-in gesture reference",
+        "url": "https://github.com/eigger/hass-magic-caster-wand/blob/master/docs/images/default_spell.png"
+      }
+    ]
+  },
+  {
+    "name": "Nox",
+    "kind": "builtin",
+    "meaning": "Extinguishes the light from Lumos.",
+    "image": "spells/nox.png",
+    "sources": [
+      {
+        "label": "Lore source",
+        "url": "https://www.harrypotter.com/fact-file/spells/the-wand-extinguishing-charm"
+      },
+      {
+        "label": "Built-in gesture reference",
+        "url": "https://github.com/eigger/hass-magic-caster-wand/blob/master/docs/images/default_spell.png"
+      }
+    ]
+  },
+  {
+    "name": "Colovaria",
+    "kind": "builtin",
+    "meaning": "Changes the target’s color.",
+    "image": "spells/colovaria.png",
+    "sources": [
+      {
+        "label": "Lore source",
+        "url": "https://www.harrypotter.com/features/a-handy-guide-to-the-lesser-known-spells-in-the-wizarding-world"
+      },
+      {
+        "label": "Built-in gesture reference",
+        "url": "https://github.com/eigger/hass-magic-caster-wand/blob/master/docs/images/default_spell.png"
+      }
+    ]
+  },
+  {
+    "name": "Aberto",
+    "kind": "illustrated",
+    "meaning": "Opens an object such as a door.",
+    "image": "spells/aberto.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L4"
+      }
+    ]
+  },
+  {
+    "name": "Accio",
+    "kind": "illustrated",
+    "meaning": "Summons an object to the caster.",
+    "image": "spells/accio.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L72"
+      }
+    ]
+  },
+  {
+    "name": "Aguamenti",
+    "kind": "illustrated",
+    "meaning": "Produces water from the wand tip.",
+    "image": "spells/aguamenti.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L142"
+      }
+    ]
+  },
+  {
+    "name": "Alohomora",
+    "kind": "illustrated",
+    "meaning": "Unlocks doors and other locked objects.",
+    "image": "spells/alohomora.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L240"
+      }
+    ]
+  },
+  {
+    "name": "Anteoculatia",
+    "kind": "gallery",
+    "meaning": "Makes the target sprout antlers.",
+    "image": "spells/anteoculatia.png",
+    "sources": [
+      {
+        "label": "Official spell guide",
+        "url": "https://www.harrypotter.com/features/your-guide-to-the-best-spells-in-harry-potter"
+      }
+    ]
+  },
+  {
+    "name": "Appare Vestigium",
+    "kind": "illustrated",
+    "meaning": "Reveals traces of recent magical activity.",
+    "image": "spells/appare-vestigium.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L313"
+      }
+    ]
+  },
+  {
+    "name": "Arania Exumai",
+    "kind": "illustrated",
+    "meaning": "Blasts spiders away.",
+    "image": "spells/arania-exumai.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L393"
+      }
+    ]
+  },
+  {
+    "name": "Ascendio",
+    "kind": "illustrated",
+    "meaning": "Propels the target upward.",
+    "image": "spells/ascendio.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L450"
+      }
+    ]
+  },
+  {
+    "name": "Bombarda",
+    "kind": "illustrated",
+    "meaning": "Causes a small explosion.",
+    "image": "spells/bombarda.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L529"
+      }
+    ]
+  },
+  {
+    "name": "Brachiabindo",
+    "kind": "illustrated",
+    "meaning": "Binds an opponent’s limbs.",
+    "image": "spells/brachiabindo.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L621"
+      }
+    ]
+  },
+  {
+    "name": "Calvorio",
+    "kind": "gallery",
+    "meaning": "Makes the target’s hair fall out.",
+    "image": "spells/calvorio.png",
+    "sources": [
+      {
+        "label": "Spell reference",
+        "url": "https://www.hp-fc.de/infos/zaubersprueche/index.php/Calvorio"
+      }
+    ]
+  },
+  {
+    "name": "Cantis",
+    "kind": "illustrated",
+    "meaning": "Makes the target sing.",
+    "image": "spells/cantis.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L704"
+      }
+    ]
+  },
+  {
+    "name": "Colloportus",
+    "kind": "illustrated",
+    "meaning": "Locks and seals an opening.",
+    "image": "spells/colloportus.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L779"
+      }
+    ]
+  },
+  {
+    "name": "Colloshoo",
+    "kind": "illustrated",
+    "meaning": "Sticks the target’s shoes to the ground.",
+    "image": "spells/colloshoo.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L856"
+      }
+    ]
+  },
+  {
+    "name": "Confringo",
+    "kind": "illustrated",
+    "meaning": "Makes the target explode.",
+    "image": "spells/confringo.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L1030"
+      }
+    ]
+  },
+  {
+    "name": "Confundo",
+    "kind": "illustrated",
+    "meaning": "Confuses or misleads the target.",
+    "image": "spells/confundo.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L1117"
+      }
+    ]
+  },
+  {
+    "name": "Densaugeo",
+    "kind": "gallery",
+    "meaning": "Makes the target’s teeth grow rapidly.",
+    "image": "spells/densaugeo.png",
+    "sources": [
+      {
+        "label": "Goblet of Fire, ch. 18",
+        "url": "https://www.hp-lexicon.org/magic/densaugeo/"
+      }
+    ]
+  },
+  {
+    "name": "Depulso",
+    "kind": "missing",
+    "meaning": "Pushes the target away from the caster.",
+    "image": null,
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L1207"
+      }
+    ]
+  },
+  {
+    "name": "Descendo",
+    "kind": "missing",
+    "meaning": "Moves the target downward.",
+    "image": null,
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L1280"
+      }
+    ]
+  },
+  {
+    "name": "Entomorphis",
+    "kind": "gallery",
+    "meaning": "Makes the target crawl like an insect.",
+    "image": "spells/entomorphis.png",
+    "sources": [
+      {
+        "label": "Official spell guide",
+        "url": "https://www.harrypotter.com/features/a-handy-guide-to-the-lesser-known-spells-in-the-wizarding-world"
+      }
+    ]
+  },
+  {
+    "name": "Evanesco",
+    "kind": "illustrated",
+    "meaning": "Makes the target vanish.",
+    "image": "spells/evanesco.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L1355"
+      }
+    ]
+  },
+  {
+    "name": "Everte Statum",
+    "kind": "missing",
+    "meaning": "Throws an opponent backward.",
+    "image": null,
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L1462"
+      }
+    ]
+  },
+  {
+    "name": "Expecto Patronum",
+    "kind": "illustrated",
+    "meaning": "Conjures a Patronus to ward off Dementors.",
+    "image": "spells/expecto-patronum.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L1533"
+      }
+    ]
+  },
+  {
+    "name": "Expelliarmus",
+    "kind": "illustrated",
+    "meaning": "Knocks a wand or other object from the target’s grasp.",
+    "image": "spells/expelliarmus.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L1656"
+      }
+    ]
+  },
+  {
+    "name": "Expulso",
+    "kind": "illustrated",
+    "meaning": "Blasts the target apart.",
+    "image": "spells/expulso.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L1735"
+      }
+    ]
+  },
+  {
+    "name": "Finestra",
+    "kind": "illustrated",
+    "meaning": "Shatters glass into dust.",
+    "image": "spells/finestra.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L1822"
+      }
+    ]
+  },
+  {
+    "name": "Finite",
+    "kind": "illustrated",
+    "meaning": "Ends the effects of many other spells.",
+    "image": "spells/finite.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L1909"
+      }
+    ]
+  },
+  {
+    "name": "Flagrate",
+    "kind": "illustrated",
+    "meaning": "Draws a fiery trail in the air or on an object.",
+    "image": "spells/flagrate.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L1997"
+      }
+    ]
+  },
+  {
+    "name": "Flipendo",
+    "kind": "illustrated",
+    "meaning": "Knocks the target backward.",
+    "image": "spells/flipendo.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L2077"
+      }
+    ]
+  },
+  {
+    "name": "Fulgari",
+    "kind": "illustrated",
+    "meaning": "Binds the target’s wrists with glowing cords.",
+    "image": "spells/fulgari.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L2157"
+      }
+    ]
+  },
+  {
+    "name": "Glacius",
+    "kind": "illustrated",
+    "meaning": "Freezes the target in ice.",
+    "image": "spells/glacius.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L2231"
+      }
+    ]
+  },
+  {
+    "name": "Herbivicus",
+    "kind": "illustrated",
+    "meaning": "Makes plants grow and flower quickly.",
+    "image": "spells/herbivicus.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L2325"
+      }
+    ]
+  },
+  {
+    "name": "Immobulus",
+    "kind": "illustrated",
+    "meaning": "Stops the target from moving.",
+    "image": "spells/immobulus.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L2431"
+      }
+    ]
+  },
+  {
+    "name": "Impedimenta",
+    "kind": "illustrated",
+    "meaning": "Briefly slows or halts an advancing target.",
+    "image": "spells/impedimenta.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L2500"
+      }
+    ]
+  },
+  {
+    "name": "Incarcerous",
+    "kind": "illustrated",
+    "meaning": "Conjures ropes that bind the target.",
+    "image": "spells/incarcerous.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L2586"
+      }
+    ]
+  },
+  {
+    "name": "Incendio",
+    "kind": "illustrated",
+    "meaning": "Conjures fire.",
+    "image": "spells/incendio.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L2662"
+      }
+    ]
+  },
+  {
+    "name": "Langlock",
+    "kind": "missing",
+    "meaning": "Sticks the target’s tongue to the roof of their mouth.",
+    "image": null,
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L2754"
+      }
+    ]
+  },
+  {
+    "name": "Locomotor",
+    "kind": "missing",
+    "meaning": "Lifts an object and lets the caster move it around.",
+    "image": null,
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L2845"
+      }
+    ]
+  },
+  {
+    "name": "Lumos Maxima",
+    "kind": "illustrated",
+    "meaning": "Produces a brighter light than Lumos.",
+    "image": "spells/lumos-maxima.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L2969"
+      }
+    ]
+  },
+  {
+    "name": "Melefors",
+    "kind": "gallery",
+    "meaning": "Encases the target’s head in a pumpkin. The game spells it Melofors.",
+    "image": "spells/melefors.png",
+    "sources": [
+      {
+        "label": "Hogwarts Mystery gameplay",
+        "url": "https://www.youtube.com/watch?v=vgPLOXXagyI"
+      }
+    ]
+  },
+  {
+    "name": "Meteolojinx",
+    "kind": "illustrated",
+    "meaning": "Creates localized weather such as a little storm or snowfall.",
+    "image": "spells/meteolojinx.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L3026"
+      }
+    ]
+  },
+  {
+    "name": "Mucus Ad Nauseum",
+    "kind": "gallery",
+    "meaning": "Gives the target an extremely runny nose. Also spelled Mucus ad Nauseam.",
+    "image": "spells/mucus-ad-nauseum.png",
+    "sources": [
+      {
+        "label": "Spell reference",
+        "url": "https://www.hp-lexicon.org/magic/curse-of-the-bogies/"
+      }
+    ]
+  },
+  {
+    "name": "Orchideous",
+    "kind": "illustrated",
+    "meaning": "Conjures a bouquet of flowers.",
+    "image": "spells/orchideous.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L3211"
+      }
+    ]
+  },
+  {
+    "name": "Pestis Incendium",
+    "kind": "missing",
+    "meaning": "Unleashes Fiendfyre, a cursed fire that is difficult to control.",
+    "image": null,
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L3309"
+      }
+    ]
+  },
+  {
+    "name": "Petrificus Totalus",
+    "kind": "illustrated",
+    "meaning": "Locks the target’s body rigid.",
+    "image": "spells/petrificus-totalus.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L3409"
+      }
+    ]
+  },
+  {
+    "name": "Piertotum Locomotor",
+    "kind": "illustrated",
+    "meaning": "Animates statues and suits of armor.",
+    "image": "spells/piertotum-locomotor.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L3517"
+      }
+    ]
+  },
+  {
+    "name": "Quietus",
+    "kind": "illustrated",
+    "meaning": "Returns a voice amplified by Sonorus to normal volume.",
+    "image": "spells/quietus.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L3700"
+      }
+    ]
+  },
+  {
+    "name": "Reducto",
+    "kind": "illustrated",
+    "meaning": "Blasts solid objects to pieces.",
+    "image": "spells/reducto.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L3766"
+      }
+    ]
+  },
+  {
+    "name": "Reparo",
+    "kind": "illustrated",
+    "meaning": "Mends broken objects.",
+    "image": "spells/reparo.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L3867"
+      }
+    ]
+  },
+  {
+    "name": "Revelio",
+    "kind": "gallery",
+    "meaning": "Reveals hidden objects or secrets nearby.",
+    "image": "spells/revelio.png",
+    "sources": [
+      {
+        "label": "Official Hogwarts Legacy coverage",
+        "url": "https://www.harrypotter.com/features/all-the-exciting-things-from-hogwarts-legacy-demo"
+      }
+    ]
+  },
+  {
+    "name": "Rictusempra",
+    "kind": "illustrated",
+    "meaning": "Overwhelms the target with tickling.",
+    "image": "spells/rictusempra.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L3967"
+      }
+    ]
+  },
+  {
+    "name": "Riddikulus",
+    "kind": "illustrated",
+    "meaning": "Makes a Boggart take a comical form.",
+    "image": "spells/riddikulus.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L4053"
+      }
+    ]
+  },
+  {
+    "name": "Salvio Hexia",
+    "kind": "illustrated",
+    "meaning": "Wards against hexes.",
+    "image": "spells/salvio-hexia.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L4130"
+      }
+    ]
+  },
+  {
+    "name": "Scourgify",
+    "kind": "illustrated",
+    "meaning": "Cleans the target.",
+    "image": "spells/scourgify.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L4223"
+      }
+    ]
+  },
+  {
+    "name": "Silencio",
+    "kind": "illustrated",
+    "meaning": "Temporarily silences the target.",
+    "image": "spells/silencio.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L4313"
+      }
+    ]
+  },
+  {
+    "name": "Sonorus",
+    "kind": "missing",
+    "meaning": "Amplifies the target’s voice.",
+    "image": null,
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L4378"
+      }
+    ]
+  },
+  {
+    "name": "Stupefy",
+    "kind": "illustrated",
+    "meaning": "Stuns the target into unconsciousness.",
+    "image": "spells/stupefy.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L4481"
+      }
+    ]
+  },
+  {
+    "name": "The Cheering Charm",
+    "kind": "illustrated",
+    "meaning": "Makes the target feel cheerful.",
+    "image": "spells/the-cheering-charm.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L4570"
+      }
+    ]
+  },
+  {
+    "name": "The Force Spell",
+    "kind": "illustrated",
+    "meaning": "Hits the target with a burst of magic that weakens them.",
+    "image": "spells/the-force-spell.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L4650"
+      }
+    ]
+  },
+  {
+    "name": "The Hair Thickening Growing Charm",
+    "kind": "gallery",
+    "meaning": "Likely makes hair grow thicker and longer.",
+    "image": "spells/the-hair-thickening-growing-charm.png",
+    "sources": [
+      {
+        "label": "Official Hogwarts library guide",
+        "url": "https://www.harrypotter.com/features/the-most-memorable-moments-in-the-hogwarts-library"
+      }
+    ]
+  },
+  {
+    "name": "The Hour Reversal Charm",
+    "kind": "gallery",
+    "meaning": "Turns back time by one hour. It powers Time-Turners.",
+    "image": "spells/the-hour-reversal-charm.png",
+    "sources": [
+      {
+        "label": "J.K. Rowling’s Time-Turner entry",
+        "url": "https://www.harrypotter.com/writing-by-jk-rowling/time-turner"
+      }
+    ]
+  },
+  {
+    "name": "The Pepper-Breath Hex",
+    "kind": "missing",
+    "meaning": "Makes the target breathe fiery-hot air.",
+    "image": null,
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L4725"
+      }
+    ]
+  },
+  {
+    "name": "The Sleeping Charm",
+    "kind": "illustrated",
+    "meaning": "Puts the target into a deep magical sleep.",
+    "image": "spells/the-sleeping-charm.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L4824"
+      }
+    ]
+  },
+  {
+    "name": "The Spell Thickening Charm",
+    "kind": "gallery",
+    "meaning": "Effect unverified. Its gallery image is identical to the Hair Thickening Growing Charm’s.",
+    "image": null,
+    "sources": [
+      {
+        "label": "Local gesture gallery",
+        "url": "https://github.com/eigger/hass-magic-caster-wand/blob/master/docs/gestures/README.md"
+      }
+    ]
+  },
+  {
+    "name": "The Stretching Jinx",
+    "kind": "gallery",
+    "meaning": "Apparently stretches the target. The novel mentions it without showing a cast.",
+    "image": "spells/the-stretching-jinx.png",
+    "sources": [
+      {
+        "label": "Half-Blood Prince, ch. 5",
+        "url": "https://www.hp-lexicon.org/magic/stretching-jinx/"
+      }
+    ]
+  },
+  {
+    "name": "Ventus",
+    "kind": "illustrated",
+    "meaning": "Sends a spiral gust of wind from the wand tip.",
+    "image": "spells/ventus.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L4911"
+      }
+    ]
+  },
+  {
+    "name": "Verdimillious",
+    "kind": "illustrated",
+    "meaning": "Sends green sparks from the wand tip.",
+    "image": "spells/verdimillious.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L4986"
+      }
+    ]
+  },
+  {
+    "name": "Vermillious",
+    "kind": "gallery",
+    "meaning": "Sends red sparks from the wand, for example to signal for help.",
+    "image": "spells/vermillious.png",
+    "sources": [
+      {
+        "label": "Hogwarts Mystery Charms reference",
+        "url": "https://vn-guides.com/2024/04/08/hogwarts-mystery-guide-charms-class/"
+      }
+    ]
+  },
+  {
+    "name": "Wingardium Leviosa",
+    "kind": "illustrated",
+    "meaning": "Makes objects levitate.",
+    "image": "spells/wingardium-leviosa.png",
+    "sources": [
+      {
+        "label": "App entry",
+        "url": "https://github.com/Blues-Hailfire/OpenCaster/blob/1c2c69efdd8056f5cd3163dd32b2f7ef6c015893/media/spellbook.json#L5071"
+      }
+    ]
+  }
+]

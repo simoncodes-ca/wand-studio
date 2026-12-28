@@ -1,0 +1,6 @@
+.venv/
+.pio/
+__pycache__/
+
+.local/
+/c6/src/generated/SamplePaths.h
