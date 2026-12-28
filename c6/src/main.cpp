@@ -17,9 +17,12 @@ constexpr char WAND_NAME_PREFIX[] = "MCW-";
 #define WAND_NAME ""
 #endif
 constexpr char TARGET_WAND_NAME[] = WAND_NAME;
-constexpr uint32_t SCAN_DURATION_MS = 10 * 1000;
-constexpr uint32_t WAND_RESCAN_INTERVAL_MS = 10000;
-constexpr uint32_t IMU_INIT_TIMEOUT_MS = 1000;
+constexpr uint32_t SCAN_DURATION_MS = 0; // Continuous scan while disconnected
+constexpr uint32_t WAND_RESCAN_INTERVAL_MS = 500;
+constexpr uint32_t CONNECT_TIMEOUT_MS = 4500;
+constexpr uint32_t DIRECT_RECONNECT_DELAY_MS = 150;
+constexpr uint32_t IMU_INIT_TIMEOUT_MS = 2500;
+constexpr uint8_t MAX_CONSECUTIVE_INIT_FAILURES = 2;
 constexpr uint32_t CAST_COOLDOWN_MS = 250;
 
 volatile uint32_t lastImuDataAt = 0;
@@ -29,6 +32,7 @@ volatile bool fingerPressed = false;
 volatile bool oldFingerPressed = false;
 volatile bool spellFound = false;
 const char *volatile recognizedSpell = nullptr;
+volatile uint8_t consecutiveInitFailures = 0;
 
 uint32_t lastWandScan = 0;
 constexpr char SERVICE_UUID[] = "57420001-587E-48A0-974C-544D6163C577";
@@ -39,7 +43,10 @@ NimBLEClient *wandClient = nullptr;
 NimBLERemoteCharacteristic *notifyCharacteristic = nullptr;
 NimBLERemoteCharacteristic *writeCharacteristic = nullptr;
 NimBLEAddress selectedAddress;
+bool hasKnownAddress = false;
 volatile bool connectPending = false;
+volatile bool fastReconnectPending = false;
+volatile uint32_t disconnectedAtMs = 0;
 volatile bool scanRequested = false;
 
 class WandScanCallbacks : public NimBLEScanCallbacks
@@ -51,11 +58,13 @@ class WandScanCallbacks : public NimBLEScanCallbacks
         if (name.startsWith(WAND_NAME_PREFIX)) {
             DynamicData::get().addWand(name, String(device->getAddress().toString().c_str()), device->getRSSI());
         }
-        if (DynamicData::get().connected) return;
+        if (DynamicData::get().connected || connectPending || fastReconnectPending) return;
         if (name.startsWith(WAND_NAME_PREFIX) &&
             (TARGET_WAND_NAME[0] == '\0' || name == TARGET_WAND_NAME)) {
-            Serial.printf("Selected wand found: %s. Stopping scan and requesting connection.\n", device->getAddress().toString().c_str());
+            Serial.printf("Selected wand found: %s (RSSI %d). Stopping scan and requesting connection.\n",
+                          device->getAddress().toString().c_str(), device->getRSSI());
             selectedAddress = device->getAddress();
+            hasKnownAddress = true;
             connectPending = true;
             scanRequested = false;
             NimBLEDevice::getScan()->stop();
@@ -341,6 +350,7 @@ void notificationHandler(NimBLERemoteCharacteristic *, uint8_t *data, size_t len
     const uint8_t sampleCount = data[3];
     if (length < 4 + static_cast<size_t>(sampleCount) * 12) return;
     lastImuDataAt = millis();
+    consecutiveInitFailures = 0;
     for (uint8_t i = 0; i < sampleCount; ++i) {
         const uint8_t *sample = data + 4 + i * 12;
         auto readInt16 = [](const uint8_t *value) {
@@ -385,25 +395,35 @@ void notificationHandler(NimBLERemoteCharacteristic *, uint8_t *data, size_t len
 
 class WandClientCallbacks : public NimBLEClientCallbacks
 {
-    void onDisconnect(NimBLEClient *, int) override {
-        Serial.println("Wand disconnected; scheduling another scan.");
+    void onDisconnect(NimBLEClient *, int reason) override {
+        Serial.printf("Wand disconnected (reason=%d); scheduling fast reconnect.\n", reason);
         DynamicData::get().connected = false;
         DynamicData::get().clientConnected = false;
         DynamicData::get().gestureRecording = false;
         DynamicData::get().finger = 0;
+        notifyCharacteristic = nullptr;
+        writeCharacteristic = nullptr;
         hasEndedCast = false;
         fingerPressed = false;
         spellFound = false;
         recognizedSpell = nullptr;
+        consecutiveInitFailures = 0;
         Serial.println("MCW\tstatus\tscanning");
         DynamicData::get().disconnectCounter++;
-        DynamicData::get().lastBLEEvent = "Wand disconnected; scanning again";
-        scanRequested = true;
+        DynamicData::get().lastBLEEvent = "Wand disconnected; reconnecting";
+        disconnectedAtMs = millis();
+        if (hasKnownAddress) {
+            fastReconnectPending = true;
+            scanRequested = false;
+        } else {
+            scanRequested = true;
+        }
     }
-    void onConnectFail(NimBLEClient *, int) override {
-        Serial.println("Wand connection attempt failed; scheduling another scan.");
+    void onConnectFail(NimBLEClient *, int reason) override {
+        Serial.printf("Wand connection attempt failed (reason=%d); scheduling scan.\n", reason);
         DynamicData::get().connected = false;
         DynamicData::get().lastBLEEvent = "Wand connection failed; scanning again";
+        fastReconnectPending = false;
         scanRequested = true;
     }
 };
@@ -425,30 +445,47 @@ bool initializeWand()
     return true;
 }
 
-bool connectSelectedWand()
+bool connectSelectedWand(bool isDirectReconnect)
 {
     connectPending = false;
+    fastReconnectPending = false;
+    if (NimBLEDevice::getScan()->isScanning()) {
+        NimBLEDevice::getScan()->stop();
+    }
     DynamicData::get().bleConnectAttempts++;
-    DynamicData::get().lastBLEEvent = "Connecting to selected wand";
-    Serial.printf("Connecting to selected wand %s (attempt %u).\n", selectedAddress.toString().c_str(), DynamicData::get().bleConnectAttempts);
+    DynamicData::get().lastBLEEvent = isDirectReconnect ? "Fast reconnecting to wand" : "Connecting to selected wand";
+    Serial.printf("%s to wand %s (attempt %u).\n",
+                  isDirectReconnect ? "Fast reconnecting" : "Connecting",
+                  selectedAddress.toString().c_str(),
+                  DynamicData::get().bleConnectAttempts);
     if (wandClient == nullptr) {
         wandClient = NimBLEDevice::createClient();
         wandClient->setClientCallbacks(new WandClientCallbacks(), true);
-        wandClient->setConnectTimeout(30 * 1000);
+        wandClient->setConnectTimeout(CONNECT_TIMEOUT_MS);
+        wandClient->setConnectRetries(1);
+        // 15-30 ms interval, 0 latency, 6.0 s supervision timeout for RF resilience
+        wandClient->setConnectionParams(12, 24, 0, 600, 16, 16);
+    } else if (wandClient->isConnected()) {
+        wandClient->disconnect();
+        delay(50);
     }
     const uint32_t connectStartedAt = millis();
     if (!wandClient->connect(selectedAddress)) {
-        Serial.printf("Connection failed after %lu ms, NimBLE error %d (timeout).\n",
+        Serial.printf("Connection failed after %lu ms, NimBLE error %d.\n",
                       millis() - connectStartedAt, wandClient->getLastError());
-        DynamicData::get().lastBLEEvent = "Could not connect to selected wand";
+        DynamicData::get().lastBLEEvent = "Could not connect to selected wand; scanning";
         scanRequested = true;
         return false;
     }
+    // Request resilient 6.0 s supervision timeout on the active link as well
+    wandClient->updateConnParams(12, 24, 0, 600);
+
     NimBLERemoteService *service = wandClient->getService(SERVICE_UUID);
     if (service == nullptr) {
         Serial.println("Connected, but service 57420001-587E-48A0-974C-544D6163C577 was not found.");
         DynamicData::get().lastBLEEvent = "Wand notify service not found";
         wandClient->disconnect();
+        scanRequested = true;
         return false;
     }
     notifyCharacteristic = service->getCharacteristic(SERVICE_NOTIFY);
@@ -458,28 +495,40 @@ bool connectSelectedWand()
                       notifyCharacteristic != nullptr && notifyCharacteristic->canNotify(),
                       writeCharacteristic != nullptr && writeCharacteristic->canWrite());
         DynamicData::get().lastBLEEvent = "Wand characteristics not available";
+        notifyCharacteristic = nullptr;
+        writeCharacteristic = nullptr;
         wandClient->disconnect();
+        scanRequested = true;
         return false;
     }
     if (!notifyCharacteristic->subscribe(true, notificationHandler, true)) {
         Serial.println("Notification subscription failed.");
         DynamicData::get().lastBLEEvent = "Wand notification subscription failed";
+        notifyCharacteristic = nullptr;
+        writeCharacteristic = nullptr;
         wandClient->disconnect();
+        scanRequested = true;
         return false;
     }
     if (!initializeWand()) {
         Serial.println("Wand initialization failed.");
         DynamicData::get().lastBLEEvent = "Wand initialization failed";
+        notifyCharacteristic = nullptr;
+        writeCharacteristic = nullptr;
         wandClient->disconnect();
+        scanRequested = true;
         return false;
     }
     //initializeHapticHardware();
     lastImuDataAt = millis();
+    consecutiveInitFailures = 0;
+    hasKnownAddress = true;
     DynamicData::get().connected = true;
     DynamicData::get().clientConnected = true;
     DynamicData::get().connections++;
     DynamicData::get().lastBLEEvent = "Connected to selected wand; waiting for IMU data";
-    Serial.println("Wand connected, subscribed, and initialized. Waiting for IMU data.");
+    Serial.printf("Wand connected in %lu ms, subscribed, and initialized.\n", millis() - connectStartedAt);
+    Serial.println("MCW\tstatus\tconnected");
     return true;
 }
 } // namespace
@@ -491,24 +540,33 @@ void setup()
     NVMData::get().Init();
     DynamicData::get().Init();
     NimBLEDevice::init("");
+    NimBLEDevice::setPower(9); // Max +9 dBm TX power on ESP32-C6 for stronger link
     NimBLEDevice::setMTU(247);
     Serial.println("MCW\tstatus\tscanning");
     NimBLEScan *scan = NimBLEDevice::getScan();
-    scan->setScanCallbacks(new WandScanCallbacks());
+    scan->setScanCallbacks(new WandScanCallbacks(), true); // wantDuplicates = true for immediate reconnect
+    scan->setDuplicateFilter(false);
     scan->setActiveScan(true);
-    scan->setInterval(100);
-    scan->setWindow(80);
+    scan->setInterval(45);
+    scan->setWindow(45);
     scanRequested = true;
 }
 
 void loop()
 {
-    if (!DynamicData::get().connected && !NimBLEDevice::getScan()->isScanning() &&
+    if (fastReconnectPending && !DynamicData::get().connected &&
+        millis() - disconnectedAtMs >= DIRECT_RECONNECT_DELAY_MS) {
+        connectSelectedWand(true);
+    }
+    if (connectPending && !DynamicData::get().connected) {
+        connectSelectedWand(false);
+    }
+    if (!DynamicData::get().connected && !connectPending && !fastReconnectPending &&
+        !NimBLEDevice::getScan()->isScanning() &&
         millis() - lastWandScan >= WAND_RESCAN_INTERVAL_MS) {
         scanRequested = true;
     }
-    if (connectPending) connectSelectedWand();
-    if (scanRequested && !NimBLEDevice::getScan()->isScanning()) {
+    if (scanRequested && !DynamicData::get().connected && !NimBLEDevice::getScan()->isScanning()) {
         scanRequested = false;
         lastWandScan = millis();
         startScan(true);
@@ -518,15 +576,37 @@ void loop()
         lastStatusAt = millis();
         Serial.printf("MCW\tstatus\t%s\n", DynamicData::get().connected ? "connected" : "scanning");
     }
+    if (DynamicData::get().connected && wandClient != nullptr && !wandClient->isConnected()) {
+        Serial.println("Detected dropped BLE client state; triggering fast reconnect.");
+        DynamicData::get().connected = false;
+        DynamicData::get().clientConnected = false;
+        notifyCharacteristic = nullptr;
+        writeCharacteristic = nullptr;
+        Serial.println("MCW\tstatus\tscanning");
+        disconnectedAtMs = millis();
+        if (hasKnownAddress) {
+            fastReconnectPending = true;
+        } else {
+            scanRequested = true;
+        }
+    }
     if (DynamicData::get().connected && millis() - lastImuDataAt >= IMU_INIT_TIMEOUT_MS) {
-        Serial.println("No IMU data received after initialization. Retrying initialization.");
+        Serial.println("No IMU data received recently; retrying wand initialization.");
 
         lastImuDataAt = millis();
 
-        if (!initializeWand())
-        {
-            Serial.println("Retry initialization failed.");
+        if (initializeWand()) {
+            consecutiveInitFailures = 0;
+        } else {
+            consecutiveInitFailures = consecutiveInitFailures + 1;
+            Serial.printf("Retry initialization failed (%u/%u).\n",
+                          static_cast<unsigned>(consecutiveInitFailures),
+                          static_cast<unsigned>(MAX_CONSECUTIVE_INIT_FAILURES));
             DynamicData::get().lastBLEEvent = "Wand initialization failed after timeout";
+            if (consecutiveInitFailures >= MAX_CONSECUTIVE_INIT_FAILURES && wandClient != nullptr) {
+                Serial.println("Link appears stalled; disconnecting to trigger fast reconnect.");
+                wandClient->disconnect();
+            }
         }
     }
     if (fingerPressed != oldFingerPressed) {
