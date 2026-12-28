@@ -1,4 +1,5 @@
 #include "GestureMatcher.h"
+#include "generated/FocusGestures.h"
 #include "generated/GestureData.h"
 
 #include <algorithm>
@@ -39,10 +40,12 @@ int direction(Point a, Point b)
     return (degrees + 360) % 360;
 }
 
-Match matchSegments(const int *directions, const float *lengths, int count, float total)
+Match matchSegments(const int *directions, const float *lengths, int count, float total,
+                    const GestureReference *references, int referenceCount)
 {
     Match best;
-    for (const auto &reference : kGestureReferences) {
+    for (int r = 0; r < referenceCount; ++r) {
+        const auto &reference = references[r];
         if (count != reference.segmentCount) continue;
         int score = 0;
         for (int i = 0; i < count; ++i) {
@@ -223,6 +226,13 @@ int Matcher::simplify(int count, float epsilon, bool preserveReversals)
 
 Match Matcher::baseline(const float *x, const float *y, int count)
 {
+    return baselineFor(x, y, count, kGestureReferences, static_cast<int>(kGestureReferenceCount));
+}
+
+Match Matcher::baselineFor(const float *x, const float *y, int count,
+                           const void *segmentRefs, int segmentRefCount)
+{
+    const auto *references = static_cast<const GestureReference *>(segmentRefs);
     if (!load(x, y, count)) return {};
     count = simplify(count, 0.1f);
     if (count > 11) return {};
@@ -240,13 +250,13 @@ Match Matcher::baseline(const float *x, const float *y, int count)
         total += length;
     }
     if (segments == 0) return {};
-    Match exact = matchSegments(directions, lengths, segments, total);
+    Match exact = matchSegments(directions, lengths, segments, total, references, segmentRefCount);
     if (exact.name || segments <= 1) return exact;
 
     const float chord = distance(points[0], points[count - 1]);
     if (chord >= 0.35f && chord >= 0.96f * pathLength) {
         const int heading = direction(points[0], points[count - 1]);
-        return matchSegments(&heading, &chord, 1, chord);
+        return matchSegments(&heading, &chord, 1, chord, references, segmentRefCount);
     }
     return {};
 }
@@ -256,7 +266,8 @@ bool Matcher::describe(const float *x, const float *y, int count, Path &result)
     return describePath(x, y, count, kMinSpan, result);
 }
 
-bool Matcher::describePath(const float *x, const float *y, int count, float minSpan, Path &result)
+bool Matcher::describePath(const float *x, const float *y, int count, float minSpan, Path &result,
+                           float *spanOut)
 {
     if (!load(x, y, count)) return false;
     Point lo = points[0], hi = points[0];
@@ -266,6 +277,7 @@ bool Matcher::describePath(const float *x, const float *y, int count, float minS
     }
     const float span = distance(lo, hi);
     if (span < minSpan) return false;
+    if (spanOut) *spanOut = span;
 
     count = simplify(count, 0.025f * span, true);
     float total = 0;
@@ -281,7 +293,9 @@ Match Matcher::path(const float *x, const float *y, int count,
     Path observed;
     if (!describe(x, y, count, observed)) return {};
 
-    return compare(observed, baseline(x, y, count), references, referenceCount, false);
+    return compare(observed, baseline(x, y, count),
+                   kGestureReferences, static_cast<int>(kGestureReferenceCount),
+                   nullptr, 0, references, referenceCount, false);
 }
 
 bool Matcher::describeMotion(const float *x, const float *y, int count, Path &result)
@@ -300,13 +314,39 @@ Match Matcher::motion(const float *x, const float *y, int count,
     x += range.start;
     y += range.start;
     Path observed;
-    if (!describePath(x, y, retained, kMotionMinSpan, observed)) return {};
-    return compare(observed, baseline(x, y, retained), references, referenceCount, true);
+    float span = 0;
+    if (!describePath(x, y, retained, kMotionMinSpan, observed, &span)) return {};
+    return compare(observed, baseline(x, y, retained),
+                   kGestureReferences, static_cast<int>(kGestureReferenceCount),
+                   nullptr, 0, references, referenceCount, true, span);
 }
 
-Match Matcher::compare(const Path &observed, Match legacy, const PathReference *references,
-                       int referenceCount, bool requireStraight)
+Match Matcher::focus(const float *x, const float *y, int count,
+                     const PathReference *references, int referenceCount)
 {
+    if (count < kMinPoints || count > kMaxPoints) return {};
+    const auto range = activeMotion(x, y, count);
+    const int retained = range.end - range.start + 1;
+    x += range.start;
+    y += range.start;
+    Path observed;
+    float span = 0;
+    if (!describePath(x, y, retained, kMotionMinSpan, observed, &span)) return {};
+    const Match legacy = baselineFor(x, y, retained, kFocusSegmentReferences,
+                                     static_cast<int>(kFocusSegmentReferenceCount));
+    return compare(observed, legacy,
+                   kFocusSegmentReferences, static_cast<int>(kFocusSegmentReferenceCount),
+                   kFocusCurvedReferences, static_cast<int>(kFocusCurvedReferenceCount),
+                   references, referenceCount, true, span);
+}
+
+Match Matcher::compare(const Path &observed, Match legacy,
+                       const void *segmentRefs, int segmentRefCount,
+                       const PathReference *extraPaths, int extraPathCount,
+                       const PathReference *references, int referenceCount,
+                       bool requireStraight, float span)
+{
+    const auto *segReferences = static_cast<const GestureReference *>(segmentRefs);
     constexpr float kMaxError = 0.082f;
     constexpr float kMinMargin = 0.018f;
     float best = INFINITY, runnerUp = INFINITY;
@@ -335,8 +375,10 @@ Match Matcher::compare(const Path &observed, Match legacy, const PathReference *
         }
     };
 
-    for (const auto &reference : kGestureReferences) {
+    for (int r = 0; r < segmentRefCount; ++r) {
+        const auto &reference = segReferences[r];
         if (requireStraight && reference.segmentCount == 1) {
+            if (span < 0.35f) continue;
             // Allow a bowed stroke when its chord is already well aligned.
             const bool aligned = angleDifference(heading, reference.segments[0].direction) <= 12;
             if (reach < (aligned ? 0.90f : 0.95f)) continue;
@@ -349,6 +391,9 @@ Match Matcher::compare(const Path &observed, Match legacy, const PathReference *
             if (error <= 0.12f) return {label, static_cast<int>(roundf(1000 * (1 - error)))};
         }
         consider(label, prototype);
+    }
+    for (int i = 0; i < extraPathCount; ++i) {
+        consider(extraPaths[i].name, extraPaths[i].path);
     }
     for (int i = 0; i < referenceCount; ++i) {
         consider(references[i].name, references[i].path);

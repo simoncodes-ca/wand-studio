@@ -46,6 +46,16 @@ int main()
             std::cout << (baseline.name ? baseline.name : "") << '\t' << baseline.score << '\t'
                       << (prior.name ? prior.name : "") << '\t' << prior.score << '\t'
                       << (motion.name ? motion.name : "") << '\t' << motion.score << '\n';
+        } else if (operation == "focus") {
+#ifdef WAND_SAMPLE_TEMPLATES
+            const gesture::PathReference *motionSamples = WAND_SAMPLE_PATH_VERSION == 2 ? kSamplePaths : nullptr;
+            const int sampleCount = sizeof(kSamplePaths) / sizeof(kSamplePaths[0]);
+#else
+            const gesture::PathReference *motionSamples = nullptr;
+            const int sampleCount = 0;
+#endif
+            const auto focused = matcher.focus(x, y, count, motionSamples, motionSamples ? sampleCount : 0);
+            std::cout << (focused.name ? focused.name : "") << '\t' << focused.score << '\n';
         } else {
             return 1;
         }

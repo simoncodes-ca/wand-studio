@@ -1,0 +1,16 @@
+{
+  "bombarda": "/audio/bombarda.mp3",
+  "confringo": "/audio/confringo.mp3",
+  "confundo": "/audio/confundo.mp3",
+  "expecto-patronum": "/audio/expecto-patronum.mp3",
+  "expelliarmus": "/audio/expelliarmus.mp3",
+  "incendio": "/audio/incendio.mp3",
+  "lumos": "/audio/lumos.mp3",
+  "petrificus-totalus": "/audio/petrificus-totalus.mp3",
+  "protego": "/audio/protego.mp3",
+  "revelio": "/audio/revelio.mp3",
+  "serpensortia": "/audio/serpensortia.mp3",
+  "silencio": "/audio/silencio.mp3",
+  "stupefy": "/audio/stupefy.mp3",
+  "wingardium-leviosa": "/audio/wingardium-leviosa.mp3"
+}

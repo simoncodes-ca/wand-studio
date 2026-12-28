@@ -7,12 +7,32 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "web/static/spells.json"
 REFERENCES = ROOT / "c6/src/generated/GestureData.h"
+FOCUS_REFERENCES = ROOT / "c6/src/generated/FocusGestures.h"
 SAMPLE_PATHS = ROOT / "c6/src/generated/SamplePaths.h"
 # Preserve the original firmware spelling on the wire.
 ALIASES = {"The Streching Jinx": "The Stretching Jinx"}
 
 # Prior Studio observations, supplied with the task. No replay trace is available.
 OBSERVED_BASELINE = {"Protego", "Lumos"}
+
+# Focus practice subset enabled in the default C6 firmware and highlighted in Studio.
+FOCUS_SPELLS = (
+    "Protego",
+    "Lumos",
+    "Serpensortia",
+    "Bombarda",
+    "Confringo",
+    "Confundo",
+    "Expecto Patronum",
+    "Expelliarmus",
+    "Incendio",
+    "Petrificus Totalus",
+    "Revelio",
+    "Silencio",
+    "Stupefy",
+    "Wingardium Leviosa",
+)
+FOCUS_SET = set(FOCUS_SPELLS)
 
 
 def canonical(name):
@@ -23,8 +43,18 @@ def template_names():
     return {canonical(name) for name in re.findall(r'\{"([^"]+)", k\w+Segments,', REFERENCES.read_text(encoding="utf-8"))}
 
 
+def focus_template_names():
+    if not FOCUS_REFERENCES.is_file():
+        return set()
+    text = FOCUS_REFERENCES.read_text(encoding="utf-8")
+    segs = re.findall(r'\{"([^"]+)", kFocus\w+Segments,', text)
+    curved = re.findall(r'^    \{"([^"]+)", \{\{\{', text, re.MULTILINE)
+    return {canonical(name) for name in segs + curved}
+
+
 def coverage_report(records=()):
     segment_templates = template_names()
+    focus_templates = focus_template_names()
     sample_templates = set()
     if SAMPLE_PATHS.is_file():
         sample_templates = set(re.findall(r'^    \{"([^"]+)",', SAMPLE_PATHS.read_text(encoding="utf-8"), re.MULTILINE))
@@ -43,6 +73,8 @@ def coverage_report(records=()):
             status = "Baseline match observed"
         elif candidate_matches:
             status = "Experimental match observed"
+        elif name in focus_templates:
+            status = "C6 focus template ready"
         elif name in segment_templates or name in sample_templates:
             status = "Template available, hardware unvalidated"
         elif spell["image"]:
@@ -52,6 +84,8 @@ def coverage_report(records=()):
         rows.append({
             "name": name,
             "status": status,
+            "focus_spell": name in FOCUS_SET,
+            "focus_template": name in focus_templates,
             "built_in_reference": spell["kind"] == "builtin",
             "native_reports_in_captures": native_reports,
             "has_illustration": bool(spell["image"]),
@@ -62,4 +96,4 @@ def coverage_report(records=()):
             "captured_baseline_matches": baseline_matches,
             "captured_experimental_matches": candidate_matches,
         })
-    return {"total": len(rows), "spells": rows}
+    return {"total": len(rows), "focus_spells": list(FOCUS_SPELLS), "spells": rows}

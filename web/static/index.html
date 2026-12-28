@@ -4,15 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Wand Studio</title>
-  <link rel="stylesheet" href="/studio.css?v=2">
-  <script type="module" src="/studio.js"></script>
+  <link rel="stylesheet" href="/studio.css?v=4">
+  <script type="module" src="/studio.js?v=4"></script>
 </head>
 <body>
   <header class="site-header">
     <div class="shell nav">
       <a class="brand" href="#live"><span aria-hidden="true">✦</span> Wand Studio</a>
-      <nav aria-label="Sections"><a href="#live">Live capture</a><a href="#spellbook">Spellbook</a></nav>
-      <span id="connection" class="connection" role="status" data-connected="false">Connecting to server</span>
+      <nav aria-label="Sections"><a href="#live">Live capture</a><a href="#practice">Practice</a><a href="#spellbook">Spellbook</a></nav>
+      <div class="header-controls">
+        <button type="button" id="sound-toggle" class="sound-toggle" aria-pressed="true" aria-label="Mute live spell sounds" title="Toggle live spell sound playback">
+          <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+          <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
+          <span class="sound-label">Sound on</span>
+        </button>
+        <span id="connection" class="connection" role="status" data-connected="false">Connecting to server</span>
+      </div>
     </div>
   </header>
   <main class="shell">
@@ -46,6 +53,31 @@
           <ol id="history" class="history"></ol>
         </section>
       </div>
+
+      <section id="practice" class="practice-panel" aria-labelledby="practice-title">
+        <div class="practice-head">
+          <div>
+            <h2 id="practice-title">Practice spells</h2>
+            <p id="practice-progress">Pick a spell below to keep its gesture guide next to your live cast.</p>
+          </div>
+          <button type="button" id="practice-next" class="practice-next">Next spell</button>
+        </div>
+        <div class="practice-body">
+          <figure class="practice-art" id="practice-art"></figure>
+          <div class="practice-info">
+            <div class="practice-title-row">
+              <h3 id="practice-name">Protego</h3>
+              <button type="button" id="practice-play" class="play-btn" data-spell-slug="protego" aria-label="Play Protego sound" title="Play spell sound">
+                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20"/></svg>
+                <svg class="icon-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+              </button>
+              <span id="practice-badge" class="practice-badge">Ready to practice</span>
+            </div>
+            <p id="practice-meaning"></p>
+            <div id="practice-pills" class="practice-pills" role="list" aria-label="Focus practice spells"></div>
+          </div>
+        </div>
+      </section>
     </section>
 
     <section id="spellbook" aria-labelledby="spellbook-title">
@@ -56,7 +88,7 @@
       </div>
       <form class="filters" role="search" aria-label="Filter spells">
         <label class="search">Search spells<input id="search" type="search" placeholder="Name or meaning"></label>
-        <div class="filter-field"><label for="filter">Show</label><select id="filter"><option value="all">All spells</option><option value="builtin">Wand built-ins</option><option value="with-art">With illustration</option><option value="missing-art">Without illustration</option><option value="observed">Observed C6 matches</option><option value="templates">With C6 template</option><option value="needs-samples">Needs samples or reference</option></select></div>
+        <div class="filter-field"><label for="filter">Show</label><select id="filter"><option value="focus" selected>Practice spells (14)</option><option value="all">All spells</option><option value="builtin">Wand built-ins</option><option value="with-art">With illustration</option><option value="missing-art">Without illustration</option><option value="observed">Observed C6 matches</option><option value="templates">With C6 template</option><option value="needs-samples">Needs samples or reference</option></select></div>
         <span id="spell-count" role="status">Loading spells</span>
       </form>
       <div id="spell-grid" class="spell-grid"></div>

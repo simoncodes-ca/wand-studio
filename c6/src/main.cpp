@@ -19,8 +19,11 @@ constexpr char TARGET_WAND_NAME[] = WAND_NAME;
 constexpr uint32_t SCAN_DURATION_MS = 10 * 1000;
 constexpr uint32_t WAND_RESCAN_INTERVAL_MS = 10000;
 constexpr uint32_t IMU_INIT_TIMEOUT_MS = 1000;
+constexpr uint32_t CAST_COOLDOWN_MS = 250;
 
 volatile uint32_t lastImuDataAt = 0;
+volatile uint32_t lastCastEndedAt = 0;
+volatile bool hasEndedCast = false;
 volatile bool fingerPressed = false;
 volatile bool oldFingerPressed = false;
 volatile bool spellFound = false;
@@ -79,6 +82,11 @@ void gestureComplete()
                                     kSamplePaths, sizeof(kSamplePaths) / sizeof(kSamplePaths[0]));
 #elif defined(WAND_PATH_MATCHER)
     const auto match = matcher.motion(data.posX, data.posY, data.sampleCounter);
+#elif defined(WAND_FOCUS_MATCHER) && defined(WAND_SAMPLE_TEMPLATES)
+    const auto match = matcher.focus(data.posX, data.posY, data.sampleCounter,
+                                     kSamplePaths, sizeof(kSamplePaths) / sizeof(kSamplePaths[0]));
+#elif defined(WAND_FOCUS_MATCHER)
+    const auto match = matcher.focus(data.posX, data.posY, data.sampleCounter);
 #else
     const auto match = matcher.baseline(data.posX, data.posY, data.sampleCounter);
 #endif
@@ -267,6 +275,9 @@ void notificationHandler(NimBLERemoteCharacteristic *, uint8_t *data, size_t len
             Serial.printf("MCW\tgrip\t%u\n", static_cast<unsigned>(grip));
         }
         if (grip == 0x0f && !DynamicData::get().gestureRecording) {
+            if (hasEndedCast && (millis() - lastCastEndedAt) < CAST_COOLDOWN_MS) {
+                return;
+            }
             DynamicData::get().sampleCounter = 0;
             DynamicData::get().dataValid = false;
             DynamicData::get().gestureRecording = true;
@@ -290,6 +301,8 @@ void notificationHandler(NimBLERemoteCharacteristic *, uint8_t *data, size_t len
             if (count && !DynamicData::get().dataValid) Serial.println("MCW\tinvalid");
             gestureComplete();
             Serial.printf("MCW\tend\t%d\n", count);
+            lastCastEndedAt = millis();
+            hasEndedCast = true;
             fingerPressed = false;
         }
         return;
@@ -348,6 +361,7 @@ class WandClientCallbacks : public NimBLEClientCallbacks
         DynamicData::get().clientConnected = false;
         DynamicData::get().gestureRecording = false;
         DynamicData::get().finger = 0;
+        hasEndedCast = false;
         fingerPressed = false;
         spellFound = false;
         Serial.println("MCW\tstatus\tscanning");

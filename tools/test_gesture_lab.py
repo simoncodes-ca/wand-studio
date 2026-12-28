@@ -94,9 +94,28 @@ class GestureLabTests(unittest.TestCase):
                 thread.join()
         self.assertEqual(report, coverage_report())
         self.assertEqual(report["total"], 74)
+        self.assertEqual(len(report["focus_spells"]), 14)
+        self.assertEqual(sum(row["focus_spell"] for row in report["spells"]), 14)
+        self.assertEqual(sum(row["focus_template"] for row in report["spells"]), 14)
         self.assertEqual(sum(row["segment_template"] for row in report["spells"]), 23)
         self.assertEqual(sum(row["prior_baseline_observation"] for row in report["spells"]), 2)
         self.assertEqual(sum(row["has_illustration"] for row in report["spells"]), 65)
+
+    def test_focus_matcher_recognizes_all_14_spells_and_rejects_short_lift(self):
+        from generate_focus_gestures import CURVED_FOCUS_SPELLS, FOCUS_SEGMENTS
+
+        cases = []
+        for name, segs in FOCUS_SEGMENTS:
+            cases.append((name, stroke(segs)))
+        for name, builder in CURVED_FOCUS_SPELLS:
+            cases.append((name, builder()))
+        short_lift = [(0.0, 0.28 * i / 20) for i in range(21)]
+        cases.append(("", short_lift))
+
+        results = host_replay("focus", [{"points": pts} for _, pts in cases])
+        for (expected, _), line in zip(cases, results, strict=True):
+            actual = line.split("\t")[0]
+            self.assertEqual(actual, expected, f"Expected {expected!r}, got {actual!r}")
 
 
 if __name__ == "__main__":
