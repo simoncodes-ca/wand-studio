@@ -1,8 +1,7 @@
 alias: Wand Studio spells control WiZ light
 description: >-
-  Control a Philips WiZ RGBW light from Wand Studio C6 spells:
-  Lumos toggles the light, Protego sets magenta at full brightness,
-  and Bombarda pulses purple before returning to warm white.
+  Control a Philips WiZ RGBW light from Wand Studio C6 spells
+  (13 spells configured; mode: restart so a new cast interrupts any running effect).
 triggers:
   - trigger: webhook
     webhook_id: "REPLACE_WITH_PRIVATE_WEBHOOK_ID"
@@ -18,7 +17,12 @@ conditions:
       {{ trigger is defined and trigger.platform == 'webhook'
          and trigger.json is defined and trigger.json is mapping
          and trigger.json.get('source') == 'c6'
-         and spell in ['Lumos', 'Protego', 'Bombarda'] }}
+         and spell in [
+           'Lumos', 'Protego', 'Bombarda',
+           'Serpensortia', 'Confringo', 'Confundo',
+           'Expecto Patronum', 'Expelliarmus', 'Incendio',
+           'Petrificus Totalus', 'Revelio', 'Silencio', 'Stupefy'
+         ] }}
   - condition: template
     value_template: "{{ states(bulb) not in ['unavailable', 'unknown'] }}"
 actions:
@@ -30,6 +34,7 @@ actions:
           - action: light.toggle
             target:
               entity_id: "{{ bulb }}"
+
       - conditions:
           - condition: template
             value_template: "{{ spell == 'Protego' }}"
@@ -38,11 +43,9 @@ actions:
             target:
               entity_id: "{{ bulb }}"
             data:
-              rgb_color:
-                - 255
-                - 0
-                - 255
+              rgb_color: [255, 0, 255]
               brightness_pct: 100
+
       - conditions:
           - condition: template
             value_template: "{{ spell == 'Bombarda' }}"
@@ -54,10 +57,7 @@ actions:
                   target:
                     entity_id: "{{ bulb }}"
                   data:
-                    rgb_color:
-                      - 176
-                      - 38
-                      - 255
+                    rgb_color: [176, 38, 255]
                     brightness_pct: 100
                 - delay:
                     milliseconds: 350
@@ -65,13 +65,258 @@ actions:
                   target:
                     entity_id: "{{ bulb }}"
                   data:
-                    rgb_color:
-                      - 176
-                      - 38
-                      - 255
+                    rgb_color: [176, 38, 255]
                     brightness_pct: 15
                 - delay:
                     milliseconds: 350
+          - action: light.turn_on
+            target:
+              entity_id: "{{ bulb }}"
+            data:
+              color_temp_kelvin: 2700
+              brightness_pct: 100
+
+      - conditions:
+          - condition: template
+            value_template: "{{ spell == 'Serpensortia' }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: "{{ bulb }}"
+            data:
+              rgb_color: [144, 238, 144]
+              brightness_pct: 100
+              transition: 0
+          - delay:
+              milliseconds: 150
+          - action: light.turn_on
+            target:
+              entity_id: "{{ bulb }}"
+            data:
+              rgb_color: [0, 128, 0]
+              brightness_pct: 35
+              transition: 5
+
+      - conditions:
+          - condition: template
+            value_template: "{{ spell == 'Confringo' }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: "{{ bulb }}"
+            data:
+              rgb_color: [255, 0, 0]
+              brightness_pct: 100
+          - delay:
+              milliseconds: 250
+          - action: light.turn_on
+            target:
+              entity_id: "{{ bulb }}"
+            data:
+              rgb_color: [255, 0, 0]
+              brightness_pct: 15
+          - delay:
+              milliseconds: 250
+          - action: light.turn_on
+            target:
+              entity_id: "{{ bulb }}"
+            data:
+              rgb_color: [255, 0, 0]
+              brightness_pct: 100
+          - delay:
+              seconds: 1
+          - action: light.turn_on
+            target:
+              entity_id: "{{ bulb }}"
+            data:
+              color_temp_kelvin: 2700
+              brightness_pct: 100
+
+      - conditions:
+          - condition: template
+            value_template: "{{ spell == 'Confundo' }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: "{{ bulb }}"
+            data:
+              rgb_color: [176, 38, 255]
+              brightness_pct: 90
+              transition: 0
+          - delay:
+              milliseconds: 200
+          - action: light.turn_on
+            target:
+              entity_id: "{{ bulb }}"
+            data:
+              rgb_color: [0, 220, 60]
+              brightness_pct: 90
+              transition: 1.5
+          - delay:
+              milliseconds: 1500
+          - action: light.turn_on
+            target:
+              entity_id: "{{ bulb }}"
+            data:
+              rgb_color: [160, 0, 35]
+              brightness_pct: 55
+              transition: 1.6
+          - delay:
+              milliseconds: 1600
+          - action: light.turn_on
+            target:
+              entity_id: "{{ bulb }}"
+            data:
+              rgb_color: [255, 215, 0]
+              brightness_pct: 100
+              transition: 1.7
+          - delay:
+              milliseconds: 1700
+          - action: light.turn_on
+            target:
+              entity_id: "{{ bulb }}"
+            data:
+              color_temp_kelvin: 2700
+              brightness_pct: 100
+              transition: 1
+
+      - conditions:
+          - condition: template
+            value_template: "{{ spell == 'Expecto Patronum' }}"
+        sequence:
+          - repeat:
+              count: 10
+              sequence:
+                - action: light.turn_on
+                  target:
+                    entity_id: "{{ bulb }}"
+                  data:
+                    rgb_color: [175, 225, 255]
+                    brightness_pct: 100
+                - delay:
+                    milliseconds: 250
+                - action: light.turn_on
+                  target:
+                    entity_id: "{{ bulb }}"
+                  data:
+                    rgb_color: [175, 225, 255]
+                    brightness_pct: 25
+                - delay:
+                    milliseconds: 250
+          - action: light.turn_on
+            target:
+              entity_id: "{{ bulb }}"
+            data:
+              color_temp_kelvin: 6500
+              brightness_pct: 100
+          - delay:
+              seconds: 2
+          - action: light.turn_on
+            target:
+              entity_id: "{{ bulb }}"
+            data:
+              color_temp_kelvin: 2700
+              brightness_pct: 100
+
+      - conditions:
+          - condition: template
+            value_template: "{{ spell == 'Expelliarmus' }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: "{{ bulb }}"
+            data:
+              rgb_color: [255, 105, 180]
+              brightness_pct: 100
+          - delay:
+              seconds: 1
+          - action: light.turn_on
+            target:
+              entity_id: "{{ bulb }}"
+            data:
+              rgb_color: [255, 110, 0]
+              brightness_pct: 100
+
+      - conditions:
+          - condition: template
+            value_template: "{{ spell == 'Incendio' }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: "{{ bulb }}"
+            data:
+              rgb_color: [255, 110, 0]
+              brightness_pct: 100
+
+      - conditions:
+          - condition: template
+            value_template: "{{ spell == 'Petrificus Totalus' }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: "{{ bulb }}"
+            data:
+              brightness_pct: 10
+
+      - conditions:
+          - condition: template
+            value_template: "{{ spell == 'Revelio' }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: "{{ bulb }}"
+            data:
+              rgb_color: [255, 215, 0]
+              brightness_pct: 100
+
+      - conditions:
+          - condition: template
+            value_template: "{{ spell == 'Silencio' }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: "{{ bulb }}"
+            data:
+              rgb_color: [0, 128, 0]
+              brightness_pct: 100
+          - delay:
+              milliseconds: 400
+          - action: light.turn_on
+            target:
+              entity_id: "{{ bulb }}"
+            data:
+              rgb_color: [0, 128, 0]
+              brightness_pct: 50
+              transition: 1
+
+      - conditions:
+          - condition: template
+            value_template: "{{ spell == 'Stupefy' }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: "{{ bulb }}"
+            data:
+              rgb_color: [255, 0, 255]
+              brightness_pct: 100
+          - delay:
+              milliseconds: 250
+          - action: light.turn_on
+            target:
+              entity_id: "{{ bulb }}"
+            data:
+              rgb_color: [255, 0, 255]
+              brightness_pct: 15
+          - delay:
+              milliseconds: 250
+          - action: light.turn_on
+            target:
+              entity_id: "{{ bulb }}"
+            data:
+              rgb_color: [255, 0, 255]
+              brightness_pct: 100
+          - delay:
+              milliseconds: 300
           - action: light.turn_on
             target:
               entity_id: "{{ bulb }}"

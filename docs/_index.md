@@ -10,5 +10,6 @@ The ESP32-C6 reads motion from the Magic Caster Wand over Bluetooth and recogniz
 | [Home Assistant and Protego](home-assistant-protego.md) | The working Sony TV mute toggle and how to practice without triggering it |
 | [Standalone operation](standalone-operation.md) | A proposed firmware path for Home Assistant control with only USB power |
 | [Spell audio and speaker parts](spell-audio.md) | Bluetooth audio limits, wired I²S playback, and the proposed parts |
+| [XIAO ESP32C6 pinout and I2C display](xiao-c6-display-and-pinout.md) | Full XIAO ESP32C6 GPIO pinout and 4-pin I2C OLED wiring |
 
 The [project README](../README.md) has the quick start. The [gesture lab guide](../gesture-lab.md) has matcher benchmarks and capture commands.
