@@ -138,7 +138,7 @@ class StudioState:
             }, separators=(",", ":"))
 
 
-class ProtegoWebhook:
+class HomeAssistantWebhook:
     def __init__(self, url):
         self.url = urlsplit(url)
         if (
@@ -153,39 +153,40 @@ class ProtegoWebhook:
         ):
             raise ValueError("Expected a Home Assistant webhook URL")
         self.port = self.url.port
-        self.pending = Queue(maxsize=1)
+        self.pending = Queue(maxsize=4)
 
     def enqueue(self, spell):
-        if spell != "Protego":
+        if not spell:
             return
         try:
             self.pending.put_nowait(spell)
         except Full:
-            print("Protego webhook busy. Cast skipped.", flush=True)
+            print(f"Home Assistant webhook busy. Cast {spell} skipped.", flush=True)
 
     def run(self, stop):
         while not stop.is_set():
             try:
-                self.pending.get(timeout=0.5)
+                spell = self.pending.get(timeout=0.5)
             except Empty:
                 continue
             if stop.is_set():
                 break
-            self.send()
+            self.send(spell)
 
-    def send(self):
+    def send(self, spell):
+        payload = json.dumps({"spell": spell, "source": "c6"}, separators=(",", ":")).encode("utf-8")
         client = HTTPSConnection if self.url.scheme == "https" else HTTPConnection
         connection = client(self.url.hostname, self.port, timeout=3)
         try:
             connection.request(
-                "POST", self.url.path, b'{"spell":"Protego","source":"c6"}',
+                "POST", self.url.path, payload,
                 {"Content-Type": "application/json"},
             )
             with connection.getresponse() as response:
-                print(f"Protego webhook returned HTTP {response.status}.", flush=True)
+                print(f"Home Assistant webhook ({spell}) returned HTTP {response.status}.", flush=True)
         except (OSError, HTTPException):
-            # Retrying after a lost response could toggle the TV twice.
-            print("Protego webhook delivery could not be confirmed.", flush=True)
+            # Retrying after a lost response could toggle a device twice.
+            print(f"Home Assistant webhook ({spell}) delivery could not be confirmed.", flush=True)
         finally:
             connection.close()
 
@@ -304,10 +305,10 @@ def main():
     parser.add_argument("--device", help="ESP32-C6 USB serial device (default: auto-detect)")
     parser.add_argument("--host", default="127.0.0.1", help="HTTP bind address")
     parser.add_argument("--port", type=int, default=8765, help="HTTP port")
-    parser.add_argument("--ha-webhook-file", type=Path, help="File containing the Protego webhook URL")
+    parser.add_argument("--ha-webhook-file", type=Path, help="File containing the Home Assistant webhook URL")
     args = parser.parse_args()
     try:
-        webhook = ProtegoWebhook(args.ha_webhook_file.read_text(encoding="utf-8").strip()) if args.ha_webhook_file else None
+        webhook = HomeAssistantWebhook(args.ha_webhook_file.read_text(encoding="utf-8").strip()) if args.ha_webhook_file else None
     except OSError:
         parser.error("Could not read --ha-webhook-file")
     except ValueError:

@@ -1,0 +1,81 @@
+alias: Wand Studio spells control WiZ light
+description: >-
+  Control a Philips WiZ RGBW light from Wand Studio C6 spells:
+  Lumos toggles the light, Protego sets magenta at full brightness,
+  and Bombarda pulses purple before returning to warm white.
+triggers:
+  - trigger: webhook
+    webhook_id: "REPLACE_WITH_PRIVATE_WEBHOOK_ID"
+    allowed_methods:
+      - POST
+    local_only: true
+variables:
+  bulb: light.REPLACE_WITH_WIZ_LIGHT_ENTITY_ID
+  spell: "{{ trigger.json.get('spell') if trigger.json is mapping else '' }}"
+conditions:
+  - condition: template
+    value_template: >-
+      {{ trigger is defined and trigger.platform == 'webhook'
+         and trigger.json is defined and trigger.json is mapping
+         and trigger.json.get('source') == 'c6'
+         and spell in ['Lumos', 'Protego', 'Bombarda'] }}
+  - condition: template
+    value_template: "{{ states(bulb) not in ['unavailable', 'unknown'] }}"
+actions:
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: "{{ spell == 'Lumos' }}"
+        sequence:
+          - action: light.toggle
+            target:
+              entity_id: "{{ bulb }}"
+      - conditions:
+          - condition: template
+            value_template: "{{ spell == 'Protego' }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: "{{ bulb }}"
+            data:
+              rgb_color:
+                - 255
+                - 0
+                - 255
+              brightness_pct: 100
+      - conditions:
+          - condition: template
+            value_template: "{{ spell == 'Bombarda' }}"
+        sequence:
+          - repeat:
+              count: 3
+              sequence:
+                - action: light.turn_on
+                  target:
+                    entity_id: "{{ bulb }}"
+                  data:
+                    rgb_color:
+                      - 176
+                      - 38
+                      - 255
+                    brightness_pct: 100
+                - delay:
+                    milliseconds: 350
+                - action: light.turn_on
+                  target:
+                    entity_id: "{{ bulb }}"
+                  data:
+                    rgb_color:
+                      - 176
+                      - 38
+                      - 255
+                    brightness_pct: 15
+                - delay:
+                    milliseconds: 350
+          - action: light.turn_on
+            target:
+              entity_id: "{{ bulb }}"
+            data:
+              color_temp_kelvin: 2700
+              brightness_pct: 100
+mode: restart

@@ -52,16 +52,16 @@ The spellbook shows which gestures have C6 templates and which have been observe
 
 The spellbook includes 74 entries and marks unavailable illustrations. See [the catalog source notes](spell-guide-sources.md) for attribution and known gaps.
 
-## Toggle TV mute with Protego
+## Home Assistant automations
 
-The Studio server can send one local webhook when the C6 completes a Protego match. Home Assistant reads the TV's current mute state and calls `media_player.volume_mute` with the opposite value. Use a TV entity that exposes `is_volume_muted` while on.
+The Studio server can send a local webhook (`{"spell": "<name>", "source": "c6"}`) whenever the C6 baseline matcher completes a spell.
 
-1. Create a Home Assistant automation and open its **Edit in YAML** view. Paste [the automation example](home-assistant/protego-tv.yaml). Set `tv` to your TV entity and replace the placeholder with a private webhook ID. Keep the trigger local-only.
+1. Create a Home Assistant automation and open its **Edit in YAML** view. Paste either [the WiZ light spell example](home-assistant/wiz-light-spells.yaml) (`Lumos` toggles the light, `Protego` sets magenta at full brightness, `Bombarda` pulses purple then returns to warm white) or [the Protego TV mute example](home-assistant/protego-tv.yaml). Replace the entity ID and private webhook ID placeholders, and keep the trigger local-only. Note that Home Assistant allows only one automation per `webhook_id`, so combine actions into a single automation if you want one webhook to drive multiple devices.
 2. Save the complete webhook URL in a private file, for example `.local/ha-webhook-url`. Use `http://127.0.0.1:8123/api/webhook/<id>` when Home Assistant and Studio share a host.
-3. Start Studio with the webhook file and cast Protego. Check the automation's **Traces** in Home Assistant to confirm the TV action ran.
+3. Start Studio with the webhook file and cast a spell. Check the automation's **Traces** in Home Assistant to confirm the action ran.
 
 ```sh
 ./start.sh --ha-webhook-file .local/ha-webhook-url
 ```
 
-The prepared local automation at `.local/protego-tv.yaml` uses the Sony XR-50X90J and the matching local URL file. Keep these files private. Home Assistant can return HTTP 200 for an unregistered webhook, so Studio's HTTP log alone does not confirm TV control. To launch without TV control even when the local URL file exists, run `.venv/bin/python web/server.py`. When you supply options, the launcher passes them through as written.
+Keep files under `.local/` private. Home Assistant can return HTTP 200 for an unregistered webhook, so Studio's HTTP log alone does not confirm device control. To launch without Home Assistant webhooks even when `.local/ha-webhook-url` exists, run `.venv/bin/python web/server.py`. When you supply options, the launcher passes them through as written.
