@@ -3,6 +3,7 @@
 
 #include "DynamicData.h"
 #include "GestureMatcher.h"
+#include "OledDisplay.h"
 #include "generated/SpellColors.h"
 
 #ifdef WAND_SAMPLE_TEMPLATES
@@ -33,6 +34,10 @@ volatile bool oldFingerPressed = false;
 volatile bool spellFound = false;
 const char *volatile recognizedSpell = nullptr;
 volatile uint8_t consecutiveInitFailures = 0;
+volatile bool oledCastStartedEvent = false;
+volatile bool oledCastFinishedEvent = false;
+const char *volatile oledFinishedSpell = nullptr;
+OledDisplay oled;
 
 uint32_t lastWandScan = 0;
 constexpr char SERVICE_UUID[] = "57420001-587E-48A0-974C-544D6163C577";
@@ -323,6 +328,8 @@ void notificationHandler(NimBLERemoteCharacteristic *, uint8_t *data, size_t len
             recognizedSpell = nullptr;
             spellFound = false;
             fingerPressed = true;
+            oledCastStartedEvent = true;
+            oledCastFinishedEvent = false;
 #ifdef WAND_PATH_MATCHER
             Serial.println("MCW\tstart\tpath-v2");
 #else
@@ -339,6 +346,8 @@ void notificationHandler(NimBLERemoteCharacteristic *, uint8_t *data, size_t len
 #endif
             if (count && !DynamicData::get().dataValid) Serial.println("MCW\tinvalid");
             gestureComplete();
+            oledFinishedSpell = spellFound ? recognizedSpell : nullptr;
+            oledCastFinishedEvent = true;
             Serial.printf("MCW\tend\t%d\n", count);
             lastCastEndedAt = millis();
             hasEndedCast = true;
@@ -537,6 +546,7 @@ void setup()
 {
     Serial.begin(115200);
     Serial.println("Starting wand detection...");
+    oled.begin(22, 23);
     NVMData::get().Init();
     DynamicData::get().Init();
     NimBLEDevice::init("");
@@ -629,5 +639,27 @@ void loop()
             sendWandCommand(13);
         }
     }   
+    if (oledCastStartedEvent) {
+        oledCastStartedEvent = false;
+        oled.onCastStarted();
+    }
+    if (oledCastFinishedEvent) {
+        oledCastFinishedEvent = false;
+        oled.onCastFinished(oledFinishedSpell, millis());
+    }
+    {
+        auto &data = DynamicData::get();
+        const int count = data.sampleCounter < 0 ? 0
+            : (data.sampleCounter > gesture::kMaxPoints ? gesture::kMaxPoints : data.sampleCounter);
+        oled.update(data.connected,
+                    data.finger,
+                    false,  // Wi-Fi not yet enabled on C6
+                    -1,     // USB-powered / battery ADC not yet wired
+                    data.gestureRecording,
+                    data.posX,
+                    data.posY,
+                    count,
+                    millis());
+    }
     delay(10);
 }
